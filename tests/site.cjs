@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=2"'),"首頁尚未載入簡報清單");
+assert.ok(menu.includes('src="./decks/catalog.js?v=3"'),"首頁尚未載入簡報清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -76,8 +76,8 @@ assert.ok(set.includes("id=\"rosterStatus\""),"保留不顯示名單內容的抽
 assert.ok(!setJs.includes("localStorage.setItem"),"學生名單不應寫入永久儲存");
 assert.ok(setCss.includes(".set-qr svg"),"QR顯示尺寸樣式缺漏");
 const summer=read("decks/summer-study-plan.html");
-assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,13,"暑輔規劃應有13頁");
-for(const title of ["半天制的教學設計","五週各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
+assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,16,"暑輔規劃應有16頁");
+for(const title of ["法規依據：上午實施為原則","原案時段與法定節數上限","依法實施：課程與留校自習的界線","半天制的教學設計","五週各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
  assert.ok(summer.includes('data-title="'+title+'"'),"缺暑輔規劃頁："+title);
 const subjectTable=summer.match(/<table class="subject-table"[\s\S]*?<\/table>/)[0];
 const rows=[...subjectTable.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(v=>v[1].replace(/<[^>]+>/g,""))).filter(row=>row.length);
@@ -85,9 +85,12 @@ assert.equal(rows.length,11);
 assert.equal(rows.slice(0,8).reduce((a,r)=>a+Number(r[1]),0),20);
 assert.equal(rows.slice(0,8).reduce((a,r)=>a+Number(r[2]),0),100);
 assert.ok(rows.every(r=>Number(r[2])===5*Number(r[1])));
-assert.deepEqual(rows.at(-1),["總計","25","125"]);
+assert.deepEqual(rows.at(-1),["原案預排總時段","25","125"]);
 assert.ok(summer.includes('href="../"'),"暑輔簡報應可返回選單");
+assert.ok(summer.includes("100 節 ＋ 20 個彈性時段")&&summer.includes("120"),"必須有120節保守備案");
+assert.ok(summer.includes("C0050100")&&summer.includes("115 年 4 月 30 日修正"),"缺官方法規名稱版本連結");
+assert.ok(summer.includes("不強迫參加、不上課、不考試"),"留校自習規則缺漏");
 assert.ok(summer.includes("尚非已定案的服務"),"待評估的留校支持不可標成已定案");
 const summerScript=summer.match(/<script id="presenterScript">([\s\S]*?)<\/script>/)[1];
 new vm.Script(summerScript);
-console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 13 slides, QR, timer, picker, notes, 125-period arithmetic and presenter syntax");
+console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 16 slides, QR, timer, picker, notes, 125-period arithmetic and presenter syntax");

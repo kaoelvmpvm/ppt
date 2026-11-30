@@ -28,6 +28,6 @@ window.PPT_DECKS = [
     path: "./decks/summer-study-plan.html",
     color: "blue",
     number: "03",
-    desc: "五週125節：上午集中教學、下午自主複習、各科進度透明與成效檢視。"
+    desc: "上午實施原則、暑假120節法定上限、各科100節、午後支持與成效檢視。"
   }
 ];
