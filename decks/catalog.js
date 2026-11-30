@@ -28,6 +28,6 @@ window.PPT_DECKS = [
     path: "./decks/summer-study-plan.html",
     color: "blue",
     number: "03",
-    desc: "上午實施原則、暑假120節法定上限、各科100節、午後支持與成效檢視。"
+    desc: "四週又四天120節、最後一天到校模擬考、下午自主複習與學習支持。"
   }
 ];
