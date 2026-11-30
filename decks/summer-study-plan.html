@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>五週暑期輔導課程規劃提案</title><style>
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+
+:root{--stage-bg:#111521;--slide-bg:#fff;--blue:#4361ee;--blue-dark:#314cc8;--ink:#0a0a0a;--muted:#595f70;--line:#dbe0ef;--pale:#eef1ff;--font:"Manrope","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);font-weight:500}
+.slide{transition:opacity .24s ease}
+.slide header{position:absolute;left:104px;right:104px;top:58px;display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:700;letter-spacing:2px;color:#595f70}
+.slide header .brand{display:flex;align-items:center;gap:18px}.brand-mark{display:block;width:18px;height:18px;background:var(--blue);transform:rotate(45deg)}
+.num{font-variant-numeric:tabular-nums}
+.slide footer{position:absolute;bottom:100px;left:104px;right:104px;display:flex;justify-content:space-between;border-top:2px solid var(--line);padding-top:18px;font-size:22px;color:var(--muted);letter-spacing:1px}
+.content{position:absolute;left:104px;right:104px;top:130px;bottom:160px}
+h1,h2,h3{font-weight:800;line-height:1.13;letter-spacing:-.035em}
+h2{font-size:78px;margin-bottom:20px}h3{font-size:44px}
+.lead{font-size:31px;color:var(--muted);line-height:1.5;letter-spacing:.015em}
+.blue{color:var(--blue)}
+.fine{font-size:26px;color:var(--muted);line-height:1.55}
+.hero{background:linear-gradient(to bottom,#fff 0 55%,var(--blue) 55% 100%)}
+.hero .hero-top{position:absolute;top:138px;left:104px;right:104px}
+.hero h1{font-size:100px;line-height:1.19;margin-top:32px}
+.hero .hero-sub{font-size:34px;color:var(--muted);margin-top:20px}
+.hero .hero-bottom{position:absolute;left:104px;right:104px;top:670px;display:grid;grid-template-columns:repeat(3,1fr);color:#fff;gap:52px}
+.hero-metric{border-top:3px solid #ffffff78;padding-top:24px}.hero-metric strong{font-size:92px;line-height:1.03;font-weight:800;letter-spacing:-4px}.hero-metric span{display:block;margin-top:18px;font-size:32px;font-weight:600}
+.hero footer,.close footer{border-color:#ffffff60;color:#fff}
+.hero .tag{font-size:26px;font-weight:800;letter-spacing:4px;color:var(--blue)}
+.summary{margin-top:62px;display:grid;grid-template-columns:1.2fr 1fr;gap:72px;align-items:stretch}
+.bigtotal{background:var(--blue);color:white;padding:48px 52px;min-height:470px;display:flex;flex-direction:column;justify-content:center}
+.bigtotal strong{font-size:180px;font-weight:800;line-height:.97;letter-spacing:-9px}.bigtotal h3{font-size:35px;margin-top:30px}.bigtotal p{font-size:27px;margin-top:20px;line-height:1.5}
+.calc{display:flex;flex-direction:column;gap:0}
+.calc-row{display:grid;grid-template-columns:135px 1fr;align-items:center;padding:25px 0;border-bottom:2px solid var(--line);gap:24px}
+.calc-row:first-child{padding-top:2px}.calc-row b{font-size:71px;line-height:1;color:var(--blue);letter-spacing:-2px}.calc-row div{font-size:30px;font-weight:700}.calc-row small{display:block;font-size:23px;font-weight:500;color:var(--muted);margin-top:8px}
+.alloc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}.alloc-head h2{margin:0}
+.alloc-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:64px;margin-top:38px;align-items:stretch;height:590px}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+.subject-table{font-size:29px;line-height:1.25}
+.subject-table th{background:#0a0a0a;color:white;font-size:25px;padding:13px 23px;text-align:center;font-weight:700}.subject-table th:first-child{text-align:left}
+.subject-table td{padding:5px 23px;border-bottom:1px solid var(--line);text-align:center}.subject-table td:first-child{text-align:left;font-weight:700}
+.subject-table .subtotal{background:var(--pale);color:var(--blue-dark);font-weight:800}
+.subject-table .total{background:var(--blue);color:white;font-weight:800}.subject-table .total td{border-bottom:0}
+.alloc-side{padding:42px 42px 30px;background:#f5f6fa;border-left:10px solid var(--blue);display:flex;flex-direction:column;justify-content:space-between}
+.alloc-side .value{font-size:90px;font-weight:800;letter-spacing:-4px;line-height:1}.alloc-side .label{font-size:32px;font-weight:700;margin-top:10px}.alloc-side .detail{font-size:24px;color:var(--muted);margin-top:8px;line-height:1.4}
+.splitbar{display:flex;height:30px;background:var(--pale);margin-top:24px}.splitbar .formal{background:var(--blue);width:80%}.splitbar .flexible{background:#9cacf9;width:20%}
+.schedule{margin-top:40px;display:grid;grid-template-columns:1.6fr .9fr;gap:68px}
+.time-table{font-size:32px}.time-table th{background:#0a0a0a;color:#fff;font-size:25px;font-weight:700;padding:20px 26px}.time-table td{padding:21px 26px;border-bottom:2px solid var(--line);font-weight:600}
+.time-table .highlight{background:var(--pale);color:var(--blue-dark)}.time-table .period{font-weight:800;white-space:nowrap}.time-table td:nth-child(3){font-size:27px;color:var(--muted);white-space:nowrap}
+.day-end{background:var(--blue);color:white;padding:52px 44px;display:flex;flex-direction:column;justify-content:center}.day-end strong{font-size:112px;font-variant-numeric:tabular-nums;letter-spacing:-6px;line-height:1}.day-end h3{margin-top:24px;font-size:40px}.day-end p{font-size:28px;line-height:1.6;margin-top:28px}
+.flex-columns{display:grid;grid-template-columns:1fr 1fr;margin-top:54px;gap:0;min-height:550px}
+.flex-column{padding:42px 48px;background:#f5f6fa;border-top:8px solid var(--blue)}.flex-column.dark{background:var(--blue);color:#fff;border-top-color:#0a0a0a}
+.flex-column .eyebrow{font-size:24px;letter-spacing:2px;font-weight:700;opacity:.78}
+.flex-column h3{font-size:57px;margin:20px 0 27px}.flex-column .desc{font-size:32px;line-height:1.5;margin-bottom:34px}.flex-column ul{list-style:none;display:grid;gap:21px}.flex-column li{font-size:29px;line-height:1.5;position:relative;padding-left:34px}.flex-column li:before{content:"";position:absolute;width:12px;height:12px;left:0;top:18px;background:var(--blue);transform:rotate(45deg)}.flex-column.dark li:before{background:white}
+.compare{margin-top:52px;display:grid;grid-template-columns:1.35fr .9fr;gap:70px;align-items:center}
+.bars .bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;font-weight:700;margin-bottom:12px}.bar-label strong{font-size:50px;letter-spacing:-2px;font-variant-numeric:tabular-nums}.bar-track{height:72px;background:#edf0f5;overflow:hidden;margin-bottom:42px}.bar-fill{height:100%;transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.17,.76,.35,1)}.visible .bar-fill{transform:scaleX(1)}.bar-fill.earlier{width:55.5556%;background:#7c8599}.bar-fill.later{width:100%;background:var(--blue)}
+.delta{background:var(--blue);color:#fff;min-height:480px;padding:55px 48px;display:flex;flex-direction:column;justify-content:center}.delta strong{font-size:145px;line-height:1;letter-spacing:-7px}.delta h3{font-size:42px;margin:18px 0 25px}.delta p{font-size:31px;line-height:1.6}
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);margin-top:68px;gap:22px;align-items:start}
+.week{min-height:454px;border-top:8px solid var(--blue);padding:26px 24px;background:#f5f6fa}.week:nth-child(5){background:var(--blue);color:#fff;border-color:#0a0a0a}.week .wn{font-size:23px;font-weight:800;letter-spacing:2px}.week strong{font-size:84px;display:block;letter-spacing:-4px;line-height:1;margin:20px 0 36px;color:var(--blue)}.week:nth-child(5) strong{color:#fff}.week h3{font-size:39px;line-height:1.25;margin:0 0 28px}.week p{font-size:27px;line-height:1.55}
+.loop{font-size:32px;font-weight:700;margin-top:42px;display:flex;gap:18px;align-items:center;justify-content:center}.loop span{color:var(--blue);font-weight:800}
+.close{background:linear-gradient(to bottom,#fff 0 55%,var(--blue) 55% 100%)}
+.close .close-top{position:absolute;top:138px;left:104px;right:104px}.close h2{font-size:93px;line-height:1.15}.benefits{display:grid;grid-template-columns:repeat(5,1fr);gap:25px;margin-top:52px}.benefit{border-top:4px solid var(--blue);padding-top:20px}.benefit h3{font-size:33px;line-height:1.25;margin:0 0 11px}.benefit p{font-size:25px;line-height:1.48;color:var(--muted)}
+.close-bottom{position:absolute;top:661px;left:104px;right:104px;color:#fff}.close-bottom .call{font-size:24px;font-weight:700;letter-spacing:3px}.close-bottom p{font-size:57px;font-weight:800;line-height:1.37;letter-spacing:-1.8px;margin-top:20px}
+.reveal{opacity:0;transform:translateY(21px);transition:opacity .32s ease,transform .4s cubic-bezier(.16,1,.3,1)}
+.visible .reveal{opacity:1;transform:translateY(0)}.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.deck-controls{display:flex;align-items:center;gap:6px;bottom:12px;padding:5px;background:#111521e8;color:white;border:1px solid #ffffff40;border-radius:12px;box-shadow:0 4px 15px #0002;font-family:var(--font);white-space:nowrap}
+.deck-controls button{font:inherit;font-size:13px;border:0;border-radius:7px;background:transparent;color:#fff;padding:8px 11px;cursor:pointer;min-height:36px;white-space:nowrap}.deck-controls button:hover,.deck-controls button:focus-visible{background:#ffffff22}.deck-controls button:disabled{opacity:.38;cursor:default}.deck-controls button.action{background:var(--blue);font-weight:700}.page-count{font-size:12px;font-variant-numeric:tabular-nums;padding:0 8px;min-width:48px;text-align:center;color:#fff}
+.more-menu{position:absolute;right:0;bottom:calc(100% + 10px);width:240px;padding:10px;border-radius:12px;background:#111521;color:white;box-shadow:0 8px 25px #0005;white-space:normal;max-height:min(65vh,420px);overflow-y:auto}.more-menu[hidden]{display:none}.more-menu button{display:block;width:100%;text-align:left;margin:3px 0}.menu-title{font-size:12px;color:#b8c3e8;margin:7px 10px}.more-menu .menu-link{display:block;color:#fff;text-decoration:none;padding:10px 11px;border-radius:7px;font-size:13px}.more-menu .menu-link:hover{background:#ffffff22}.more-menu select{width:100%;padding:8px;font:inherit;font-size:13px;border-radius:7px}
+.editing [data-edit]{outline:2px dashed #ed9e13;outline-offset:3px;cursor:text;min-width:1ch}.editing [data-edit]:focus{outline:4px solid #ed9e13}
+.edit-status{position:fixed;z-index:999;top:12px;left:50%;transform:translateX(-50%);color:white;background:#1e2434;border-radius:10px;padding:10px 14px;font:13px var(--font);box-shadow:0 2px 12px #0004}.edit-status[hidden]{display:none}
+.edit-hotzone{position:fixed;top:0;left:0;width:36px;height:36px;z-index:1000;cursor:pointer}.edit-toggle{position:fixed;left:10px;top:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1001;background:#111521;color:#fff;border:0;padding:8px 12px;border-radius:8px;font:13px var(--font);cursor:pointer}.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+@media(max-width:480px){.deck-controls{max-width:calc(100vw - 16px);gap:2px;bottom:14px}.deck-controls button{padding:8px 7px;font-size:12px}.page-count{padding:0 3px;min-width:32px}.more-menu{width:210px}}
+@media(max-height:500px) and (orientation:landscape){.deck-controls{bottom:3px;padding:2px;gap:1px}.deck-controls button{min-height:24px;font-size:10px;padding:4px 6px}.page-count{font-size:10px}}
+@page{size:20in 11.25in;margin:0}
+@media print{.slide .reveal{opacity:1!important;transform:none!important}.bar-fill{transform:none!important}.edit-toggle,.edit-hotzone,.edit-status{display:none!important}}
+
+.principle-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;margin-top:46px}
+.principle-hero{background:var(--blue);color:white;padding:46px 48px;min-height:522px;display:flex;flex-direction:column;justify-content:center}
+.principle-hero .mini{font-size:24px;letter-spacing:2px;font-weight:800;opacity:.85}.principle-hero h3{font-size:64px;margin-top:22px;line-height:1.25}.principle-hero .divider{display:block;background:#ffffff7a;height:3px;width:120px;margin:37px 0 30px}.principle-hero p{font-size:31px;line-height:1.55}
+.principle-list{display:grid;gap:0;align-content:start}.principle-list article{border-bottom:2px solid var(--line);padding:24px 0;display:grid;grid-template-columns:90px 1fr;gap:20px}.principle-list article:first-child{padding-top:4px}.principle-list .pnum{font-size:45px;color:var(--blue);font-weight:800;line-height:1.1}.principle-list h3{font-size:34px;margin-bottom:12px}.principle-list p{font-size:28px;color:var(--muted);line-height:1.52}
+.footnote{font-size:24px;line-height:1.45;color:var(--muted);margin-top:30px;padding-left:20px;border-left:5px solid var(--blue)}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 30px;margin-top:42px}
+.detail-box{padding:31px 35px;border-left:8px solid var(--blue);background:#f5f6fa;min-height:190px}.detail-box h3{font-size:38px;margin-bottom:13px}.detail-box p{font-size:29px;line-height:1.5;color:var(--muted)}.detail-box strong{color:var(--blue);font-weight:800}
+.afternoon{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;margin-top:42px}.afternoon-flow{display:flex;flex-direction:column;gap:18px}.afternoon-row{display:grid;grid-template-columns:265px 1fr;gap:28px;align-items:center;background:#f5f6fa;border-left:8px solid var(--blue);padding:24px}.afternoon-row strong{font-size:30px;color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.afternoon-row h3{font-size:34px;margin-bottom:7px}.afternoon-row p{font-size:25px;line-height:1.4;color:var(--muted)}
+.support{background:var(--blue);color:#fff;padding:38px 40px;display:flex;flex-direction:column;justify-content:center}.support h3{font-size:43px;line-height:1.2;margin-bottom:22px}.support p{font-size:29px;line-height:1.5}.support .condition{font-size:24px;line-height:1.45;margin-top:25px;border-top:2px solid #ffffff77;padding-top:20px;color:#fff}
+.account-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:55px;align-items:stretch}.account{background:#f5f6fa;min-height:368px;border-top:8px solid var(--blue);padding:32px 34px}.account:last-child{background:var(--blue);color:#fff;border-color:#0a0a0a}.account b{font-size:74px;letter-spacing:-3px;color:var(--blue);line-height:1.1}.account:last-child b{color:#fff}.account h3{font-size:43px;margin:26px 0 20px}.account p{font-size:28px;line-height:1.5}
+.readiness{margin-top:42px;display:grid;grid-template-columns:1.15fr 1fr;gap:58px}.ready-list{display:grid;gap:12px}.ready-row{padding:20px 24px;display:grid;grid-template-columns:57px 1fr;align-items:center;gap:14px;border-bottom:2px solid var(--line)}.ready-row .square{width:36px;height:36px;border:4px solid var(--blue);display:block}.ready-row h3{font-size:35px;margin-bottom:7px}.ready-row p{font-size:26px;color:var(--muted);line-height:1.45}.ready-note{background:#0a0a0a;color:#fff;padding:39px 42px;display:flex;flex-direction:column;justify-content:center}.ready-note h3{font-size:44px;line-height:1.25;margin-bottom:26px}.ready-note ul{list-style:none;display:grid;gap:25px}.ready-note li{font-size:29px;line-height:1.45;padding-left:24px;position:relative}.ready-note li:before{content:"";width:10px;height:10px;background:#94a5ff;position:absolute;left:0;top:17px;transform:rotate(45deg)}
+
+</style></head><body><!-- Frontend Slides, Electric Studio preset adapted for this proposal. --><div class="deck-viewport"><main class="deck-stage" id="deckStage"><section class="slide hero" aria-label="五週暑期輔導：課程規劃與實施建議" data-title="五週暑期輔導：課程規劃與實施建議"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 01</span></header>
+<div class="hero-top reveal"><div class="tag">SUMMER STUDY PLAN · 半天制規劃</div><h1 data-edit="t1">八升九｜五週暑期輔導</h1><h1 data-edit="t2">課程規劃與實施建議</h1><p data-edit="t3" class="hero-sub">上午集中授課｜下午自主複習｜學習成效可檢視</p></div>
+<div class="hero-bottom reveal d2"><div class="hero-metric" data-qa-panel><strong data-edit="t4">5 節</strong><span data-edit="t5">每日課程</span></div><div class="hero-metric" data-qa-panel><strong data-edit="t6">07:45</strong><span data-edit="t7">開始上課</span></div><div class="hero-metric" data-qa-panel><strong data-edit="t8">12:00</strong><span data-edit="t9">準時放學</span></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">01 / 13</span></footer></section><section class="slide " aria-label="半天制的教學設計" data-title="半天制的教學設計"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 02</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t151">半天制的教學設計</h2><p data-edit="t152" class="lead">不只是調整時數，而是重新分配教學與自主學習的時間。</p></div>
+<div class="principle-layout reveal d1"><div class="principle-hero" data-qa-panel><div class="mini">學習節奏 / LEARNING RHYTHM</div><h3 data-edit="t153">上午集中教學，</h3><h3 data-edit="t154">下午自主複習。</h3><div class="divider"></div><p data-edit="t155">讓學生有時間把學過的內容練熟，逐步建立面對會考的自主複習能力。</p></div><div class="principle-list" data-qa-panel><article><div class="pnum">01</div><div><h3 data-edit="t145">培養自主學習</h3><p data-edit="t146">從暑假開始練習安排複習、辨識弱點與整理錯題。</p></div></article><article><div class="pnum">02</div><div><h3 data-edit="t147">強化練習與應用</h3><p data-edit="t148">上午集中教學，下午練熟上午所學，形成複習循環。</p></div></article><article><div class="pnum">03</div><div><h3 data-edit="t149">考量學習狀態</h3><p data-edit="t150">暑期午後高溫、精神與專注狀況是安排課程時的考量。</p></div></article></div></div>
+<p data-edit="t156" class="footnote reveal d2">這是教學設計的考量與預期方向，並非半天制一定優於全天制的保證。</p></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">02 / 13</span></footer></section><section class="slide " aria-label="暑輔整體規劃" data-title="暑輔整體規劃"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 03</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t10">暑輔整體規劃</h2><p data-edit="t11" class="lead">五週、每日五節課，提供學生穩定且連續的複習時間。</p></div>
+<div class="summary reveal d1"><div class="bigtotal" data-qa-panel><strong data-edit="t12">125</strong><h3 data-edit="t13">五週總節數</h3><p data-edit="t14">每節 45 分鐘，累計課堂時間 93 小時 45 分鐘。</p></div>
+<div class="calc" data-qa-panel><div class="calc-row"><b data-edit="t15">5</b><div><span data-edit="t16">週規劃期間</span><small data-edit="t17">每週維持固定課程配置</small></div></div><div class="calc-row"><b data-edit="t18">5</b><div><span data-edit="t19">天／週</span><small data-edit="t20">五週共 25 個上課日（以每週五天估算）</small></div></div><div class="calc-row"><b data-edit="t21">5</b><div><span data-edit="t22">節／天</span><small data-edit="t23">第一節彈性運用，第二至五節正式授課</small></div></div><div class="fine" style="padding-top:25px"><span data-edit="t24">5 週 × 5 天 × 5 節 ＝ 125 節</span></div></div></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">03 / 13</span></footer></section><section class="slide " aria-label="五週各科授課節數分配" data-title="五週各科授課節數分配"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 04</span></header>
+<div class="content"><div class="alloc-head reveal"><h2 data-edit="t58">五週各科授課節數分配</h2></div><p data-edit="t59" class="lead reveal">維持每週配置，各科原四週總節數改為五週計算。</p>
+<div class="alloc-grid reveal d1"><table class="subject-table" data-qa-panel><thead><tr><th>科目</th><th>每週節數</th><th>五週總節數</th></tr></thead><tbody><tr><td><span data-edit="t25">國文</span></td><td><span data-edit="t26">4</span></td><td><span data-edit="t27">20</span></td></tr><tr><td><span data-edit="t28">英文</span></td><td><span data-edit="t29">3</span></td><td><span data-edit="t30">15</span></td></tr><tr><td><span data-edit="t31">數學</span></td><td><span data-edit="t32">4</span></td><td><span data-edit="t33">20</span></td></tr><tr><td><span data-edit="t34">歷史</span></td><td><span data-edit="t35">1</span></td><td><span data-edit="t36">5</span></td></tr><tr><td><span data-edit="t37">地理</span></td><td><span data-edit="t38">1</span></td><td><span data-edit="t39">5</span></td></tr><tr><td><span data-edit="t40">公民</span></td><td><span data-edit="t41">1</span></td><td><span data-edit="t42">5</span></td></tr><tr><td><span data-edit="t43">理化</span></td><td><span data-edit="t44">3</span></td><td><span data-edit="t45">15</span></td></tr><tr><td><span data-edit="t46">生物</span></td><td><span data-edit="t47">3</span></td><td><span data-edit="t48">15</span></td></tr><tr class="subtotal"><td><span data-edit="t49">正式課程合計</span></td><td><span data-edit="t50">20</span></td><td><span data-edit="t51">100</span></td></tr><tr class=""><td><span data-edit="t52">第一節彈性運用</span></td><td><span data-edit="t53">5</span></td><td><span data-edit="t54">25</span></td></tr><tr class="total"><td><span data-edit="t55">總計</span></td><td><span data-edit="t56">25</span></td><td><span data-edit="t57">125</span></td></tr></tbody></table>
+<div class="alloc-side" data-qa-panel><div><div data-edit="t60" class="value blue">100</div><div data-edit="t61" class="label">正式課程（80%）</div><p data-edit="t62" class="detail">每週 20 節 × 5 週</p></div><div><div data-edit="t63" class="value">25</div><div data-edit="t64" class="label">第一節彈性運用（20%）</div><p data-edit="t65" class="detail">每週 5 節 × 5 週</p></div><div><div class="splitbar" role="img" aria-label="正式課程占80%，彈性運用占20%"><div class="formal"></div><div class="flexible"></div></div><p data-edit="t66" class="detail">合計 125 節</p></div></div></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">04 / 13</span></footer></section><section class="slide " aria-label="每日作息時間表" data-title="每日作息時間表"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 05</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t82">每日作息時間表</h2><p data-edit="t83" class="lead">每節 45 分鐘，第三節下課 15 分鐘，其餘下課 5 分鐘。</p></div>
+<div class="schedule reveal d1"><table class="time-table" data-qa-panel><thead><tr><th>節次</th><th>上課時間</th><th>下課／休息時間</th></tr></thead><tbody><tr class="highlight"><td class="period"><span data-edit="t67">第一節</span></td><td><span data-edit="t68">07:45–08:30</span></td><td><span data-edit="t69">08:30–08:35（5 分）</span></td></tr><tr class=""><td class="period"><span data-edit="t70">第二節</span></td><td><span data-edit="t71">08:35–09:20</span></td><td><span data-edit="t72">09:20–09:25（5 分）</span></td></tr><tr class=""><td class="period"><span data-edit="t73">第三節</span></td><td><span data-edit="t74">09:25–10:10</span></td><td><span data-edit="t75">10:10–10:25（15 分）</span></td></tr><tr class=""><td class="period"><span data-edit="t76">第四節</span></td><td><span data-edit="t77">10:25–11:10</span></td><td><span data-edit="t78">11:10–11:15（5 分）</span></td></tr><tr class=""><td class="period"><span data-edit="t79">第五節</span></td><td><span data-edit="t80">11:15–12:00</span></td><td><span data-edit="t81">12:00 放學</span></td></tr></tbody></table><div class="day-end" data-qa-panel><strong data-edit="t84">12:00</strong><h3 data-edit="t85">準時放學</h3><p data-edit="t86">上午完成五節課程，不延長至下午。</p></div></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">05 / 13</span></footer></section><section class="slide " aria-label="第一節彈性運用" data-title="第一節彈性運用"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 06</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t99">第一節：彈性運用</h2><p data-edit="t100" class="lead">保留完整 45 分鐘，依班級及教學需求安排，不必固定為單一用途。</p></div><div class="flex-columns reveal d1"><div class="flex-column " data-qa-panel><div data-edit="t87" class="eyebrow">01 / 評量</div><h3 data-edit="t88">考試時間</h3><p data-edit="t89" class="desc">小考、單元評量或學習檢核。</p><ul><li><span data-edit="t90">完整 45 分鐘，較能完成正式評量</span></li><li><span data-edit="t91">減少與其他課程時間互相壓縮</span></li><li><span data-edit="t92">考後可進行訂正與錯題整理</span></li></ul></div><div class="flex-column dark" data-qa-panel><div data-edit="t93" class="eyebrow">02 / 班級經營</div><h3 data-edit="t94">導師時間</h3><p data-edit="t95" class="desc">處理班級事務與學生學習提醒。</p><ul><li><span data-edit="t96">說明當日課程與暑輔注意事項</span></li><li><span data-edit="t97">關心學生出缺席及學習狀況</span></li><li><span data-edit="t98">安排作業、訂正或個別提醒</span></li></ul></div></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">06 / 13</span></footer></section><section class="slide " aria-label="善用第一節，增加作業完成時間" data-title="善用第一節，增加作業完成時間"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 07</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t101">善用第一節，增加作業完成時間</h2><p data-edit="t102" class="lead">比平日早自習多出的時間，可作為更完整的學習緩衝。</p></div><div class="compare reveal d1">
+<div class="bars" data-qa-panel><div class="bar-label"><span data-edit="t103">平日早自習</span><strong data-edit="t104">25 分鐘</strong></div><div class="bar-track"><div class="bar-fill earlier"></div></div><div class="bar-label"><span data-edit="t105">暑輔第一節</span><strong data-edit="t106">45 分鐘</strong></div><div class="bar-track"><div class="bar-fill later"></div></div><p data-edit="t107" class="fine">在校完成部分作業、訂正及自主複習，減少課後累積的學習負擔。</p></div><div class="delta" data-qa-panel><strong data-edit="t108">+20</strong><h3 data-edit="t109">分鐘</h3><p data-edit="t110">亦可依需求安排考試與導師時間。</p></div></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">07 / 13</span></footer></section><section class="slide " aria-label="五週課程複習安排建議" data-title="五週課程複習安排建議"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 08</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t126">五週課程複習安排建議</h2><p data-edit="t127" class="lead">各科在連續、固定的複習時段中，逐步完成學習檢核。</p></div><div class="week-grid"><div class="week reveal d2" data-qa-panel><div class="wn">WEEK</div><strong data-edit="t111">01</strong><h3 data-edit="t112">課程銜接與基礎盤點</h3><p data-edit="t113">了解學生先備能力，整理重要觀念。</p></div><div class="week reveal d3" data-qa-panel><div class="wn">WEEK</div><strong data-edit="t114">02</strong><h3 data-edit="t115">核心單元複習</h3><p data-edit="t116">依各科進度複習重要單元與基本題型。</p></div><div class="week reveal d1" data-qa-panel><div class="wn">WEEK</div><strong data-edit="t117">03</strong><h3 data-edit="t118">重點觀念統整</h3><p data-edit="t119">加強易混淆概念，建立完整知識架構。</p></div><div class="week reveal d2" data-qa-panel><div class="wn">WEEK</div><strong data-edit="t120">04</strong><h3 data-edit="t121">題型練習與應用</h3><p data-edit="t122">透過練習、討論與訂正熟悉解題方法。</p></div><div class="week reveal d3" data-qa-panel><div class="wn">WEEK</div><strong data-edit="t123">05</strong><h3 data-edit="t124">總複習與學習檢核</h3><p data-edit="t125">整理錯題、回顧重點，檢視學習成效。</p></div></div><div class="loop reveal d3"><span data-edit="t128">複習</span><span>→</span><span data-edit="t129">練習</span><span>→</span><span data-edit="t130">訂正</span><span>→</span><span data-edit="t131">檢核</span></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">08 / 13</span></footer></section><section class="slide " aria-label="進度透明：各科的規劃要具體" data-title="進度透明：各科的規劃要具體"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 09</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t165">進度透明：各科的規劃要具體</h2><p data-edit="t166" class="lead">家長需要的不只是節數，而是清楚知道五週內要學什麼、怎麼學。</p></div>
+<div class="detail-grid reveal d1"><article class="detail-box" data-qa-panel><h3 data-edit="t157">複習範圍</h3><p data-edit="t158">逐科列明複習冊別與單元，明確界定涵蓋內容。</p></article><article class="detail-box" data-qa-panel><h3 data-edit="t159">校內授課</h3><p data-edit="t160">確認哪些重要觀念與題型由上午課程完成。</p></article><article class="detail-box" data-qa-panel><h3 data-edit="t161">自主練習</h3><p data-edit="t162">標示哪些內容安排回家練習或自學，並規劃份量。</p></article><article class="detail-box" data-qa-panel><h3 data-edit="t163">學習檢核</h3><p data-edit="t164">確認各單元的檢核方式與時間，讓進度可追蹤。</p></article></div><p data-edit="t167" class="footnote reveal d2">執行前提：由各科先完成實際複習進度表，再對家長說明；不預先承諾尚未確認的冊別或完成範圍。</p></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">09 / 13</span></footer></section><section class="slide " aria-label="下午自主複習與學習支持" data-title="下午自主複習與學習支持"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 10</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t174">下午自主複習與學習支持</h2><p data-edit="t175" class="lead">建議作息示意：依各科作業份量與學生家庭情況調整。</p></div>
+<div class="afternoon reveal d1"><div class="afternoon-flow" data-qa-panel><div class="afternoon-row"><strong>13:30–14:20</strong><div><h3 data-edit="t168">作業與題型練習</h3><p data-edit="t169">練習上午課程安排的任務。</p></div></div><div class="afternoon-row"><strong>14:30–15:00</strong><div><h3 data-edit="t170">錯題訂正</h3><p data-edit="t171">整理錯因、標記仍不懂的題目。</p></div></div><div class="afternoon-row"><strong>15:00–15:20</strong><div><h3 data-edit="t172">自主複習</h3><p data-edit="t173">回顧重點，整理隔日想詢問的問題。</p></div></div><p data-edit="t176" class="fine">隔日第一節或各科課程：透過小考、作業批改及訂正，確認學習狀況。</p></div><div class="support" data-qa-panel><h3 data-edit="t177">在家難以自主學習的學生？</h3><p data-edit="t178">可研議開放教室自習或安排輪值教師留校答疑，由家長依需求選擇。</p><p data-edit="t179" class="condition">此為待評估方案；須確認師資、場地、作息與家長意願，尚非已定案的服務。</p></div></div>
+<p data-edit="t180" class="footnote reveal d2">作業份量及隔日檢核方式，須由各科事先協調。</p></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">10 / 13</span></footer></section><section class="slide " aria-label="成效檢視：讓方案能持續改善" data-title="成效檢視：讓方案能持續改善"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 11</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t187">成效檢視：讓方案能持續改善</h2><p data-edit="t188" class="lead">學校不預先承諾成果，但應對學習成效負起檢視與改善的責任。</p></div>
+<div class="account-chain reveal d1"><article class="account" data-qa-panel><b>01</b><h3 data-edit="t181">過程檢核</h3><p data-edit="t182">藉由小考、批改、訂正掌握學生的進度與疑難。</p></article><article class="account" data-qa-panel><b>02</b><h3 data-edit="t183">暑輔後檢視</h3><p data-edit="t184">以複習考及學習表現檢視暑期學習成效。</p></article><article class="account" data-qa-panel><b>03</b><h3 data-edit="t185">依結果調整</h3><p data-edit="t186">若未達預期，檢討課程與下午支持方式，作為寒假或下一屆調整依據。</p></article></div><p data-edit="t189" class="footnote reveal d2">以檢核結果回應家長關心的學習成效；不把單次測驗當作證明半天制優於全天制的充分證據。</p></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">11 / 13</span></footer></section><section class="slide " aria-label="實施前的準備與共識" data-title="實施前的準備與共識"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 12</span></header>
+<div class="content"><div class="reveal"><h2 data-edit="t198">實施前的準備與共識</h2><p data-edit="t199" class="lead">四項實施前提應確認後，再向家長說明。</p></div>
+<div class="readiness reveal d1"><div class="ready-list" data-qa-panel><article class="ready-row"><div class="square" aria-hidden="true"></div><div><h3 data-edit="t190">各科複習規劃</h3><p data-edit="t191">完成冊別、單元、校內授課與自主練習分配。</p></div></article><article class="ready-row"><div class="square" aria-hidden="true"></div><div><h3 data-edit="t192">下午學習安排</h3><p data-edit="t193">明確建議作息、作業份量及學習支持方式。</p></div></article><article class="ready-row"><div class="square" aria-hidden="true"></div><div><h3 data-edit="t194">評量與調整方式</h3><p data-edit="t195">先規劃隔日檢核及暑輔後的成效檢視。</p></div></article><article class="ready-row"><div class="square" aria-hidden="true"></div><div><h3 data-edit="t196">教師共識與家長溝通</h3><p data-edit="t197">統一說明方案目的、執行細節與限制。</p></div></article></div><div class="ready-note" data-qa-panel><h3 data-edit="t200">說明原則</h3><ul><li><span data-edit="t201">不否定以往全天制的努力與價值。</span></li><li><span data-edit="t202">不以未經查證的研究或保證性說法支持半天制。</span></li><li><span data-edit="t203">若下午安排仍欠缺具體方案，應先補足，而非僅調整說法。</span></li></ul></div></div></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">12 / 13</span></footer></section><section class="slide close" aria-label="預期效益與建議" data-title="預期效益與建議"><header><span class="brand"><i class="brand-mark" aria-hidden="true"></i><span>暑期輔導｜課程規劃提案</span></span><span class="num">SUMMER STUDY / 13</span></header>
+<div class="close-top reveal"><h2 data-edit="t142">預期效益與建議</h2><div class="benefits"><div class="benefit" data-qa-panel><h3 data-edit="t132">課程完整</h3><p data-edit="t133">正式課程 100 節，逐科確認複習範圍。</p></div><div class="benefit" data-qa-panel><h3 data-edit="t134">評量彈性</h3><p data-edit="t135">第一節可安排考試，不壓縮一般課程。</p></div><div class="benefit" data-qa-panel><h3 data-edit="t136">照顧班級</h3><p data-edit="t137">保留導師時間，處理班級需求。</p></div><div class="benefit" data-qa-panel><h3 data-edit="t138">支持學習</h3><p data-edit="t139">安排作業、訂正與自主複習。</p></div><div class="benefit" data-qa-panel><h3 data-edit="t140">準時放學</h3><p data-edit="t141">每日 12:00 放學，方便家庭安排。</p></div></div></div><div class="close-bottom reveal d2"><div class="call">建議採行 / RECOMMENDATION</div><p data-edit="t143">以五週半天制為規劃方向。</p><p data-edit="t144">完成進度規劃、下午支持與成效檢核，再確認實施。</p></div><footer><span>板橋國中｜高勳頊老師　‧　五週暑期輔導課程規劃提案</span><span class="num">13 / 13</span></footer></section></main></div><nav class="deck-controls" aria-label="簡報操作"><button id="prev" aria-label="上一頁">← 上一頁</button><span class="page-count" id="pageCount" aria-live="polite">1 / 13</span><button id="next" class="action" aria-label="下一頁">下一頁 →</button><button id="fullscreen">全螢幕</button><button id="more" aria-expanded="false" aria-controls="moreMenu">更多 ⋯</button><div class="more-menu" id="moreMenu" hidden><div class="menu-title">跳轉投影片</div><select id="slidePicker" aria-label="選擇投影片"></select><button id="menuStart">回到第一頁</button><a class="menu-link" href="../">返回簡報選單</a><button id="menuEdit">編輯文字（E）</button><button id="menuSave">下載修改版 HTML</button><button id="menuReset">還原原始文字</button><button id="menuPrint">列印／另存 PDF</button><div class="menu-title">鍵盤：方向鍵、PageUp/Down、空白鍵、Home/End、F</div></div></nav><div class="edit-hotzone" title="編輯文字"></div><button class="edit-toggle" id="editToggle">編輯文字</button><div class="edit-status" id="editStatus" hidden>編輯模式：點擊文字即可修改，按 Esc 離開。</div><script id="presenterScript">
+// Fixed-stage presenter, with keyboard/remote, touch, wheel and fullscreen support.
+class SlidePresentation {
+  constructor(){
+    this.stage=document.getElementById('deckStage');this.slides=[...document.querySelectorAll('.slide')];
+    this.current=0;this.editing=false;this.wheelAt=0;this.touch=null;
+    this.storageKey='frontend-slides:summer-study-plan-v2';
+    this.menu=document.getElementById('moreMenu');this.picker=document.getElementById('slidePicker');
+    this.title=document.getElementById('editStatus');this.editToggle=document.getElementById('editToggle');
+    this.prev=document.getElementById('prev');this.next=document.getElementById('next');
+    this.count=document.getElementById('pageCount');this.full=document.getElementById('fullscreen');
+    this.more=document.getElementById('more');this.edits=[...document.querySelectorAll('[data-edit]')];
+    this.original=Object.fromEntries(this.edits.map(x=>[x.dataset.edit,x.textContent]));
+    this.restoreEdits();this.bind();this.scale();this.show(0);
+  }
+  scale(){const k=Math.min(innerWidth/1920,innerHeight/1080);this.stage.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')'}
+  show(i){
+    i=Math.max(0,Math.min(this.slides.length-1,i));this.current=i;
+    this.slides.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.toggle('visible',j===i);s.setAttribute('aria-hidden',String(j!==i))});
+    this.count.textContent=(i+1)+' / '+this.slides.length;this.prev.disabled=i===0;this.next.disabled=i===this.slides.length-1;
+    this.picker.value=String(i);this.closeMenu();
+  }
+  step(n){this.show(this.current+n)}
+  closeMenu(){this.menu.hidden=true;this.more.setAttribute('aria-expanded','false')}
+  isControl(t){return !!t.closest('button,input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"],a')}
+  bind(){
+    addEventListener('resize',()=>this.scale());
+    this.prev.onclick=()=>this.step(-1);this.next.onclick=()=>this.step(1);
+    this.full.onclick=()=>this.toggleFullscreen();this.more.onclick=()=>{this.menu.hidden=!this.menu.hidden;this.more.setAttribute('aria-expanded',String(!this.menu.hidden))};
+    this.slides.forEach((s,i)=>{let o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+s.dataset.title;this.picker.appendChild(o)});
+    this.picker.onchange=()=>this.show(Number(this.picker.value));
+    document.getElementById('menuEdit').onclick=()=>this.toggleEdit();
+    this.editToggle.onclick=()=>this.toggleEdit();document.querySelector('.edit-hotzone').onclick=()=>this.toggleEdit();
+    document.getElementById('menuSave').onclick=()=>this.saveHTML();
+    document.getElementById('menuReset').onclick=()=>this.resetEdits();
+    document.getElementById('menuPrint').onclick=()=>{this.closeMenu();window.print()};
+    document.getElementById('menuStart').onclick=()=>this.show(0);
+    document.addEventListener('fullscreenchange',()=>{this.full.textContent=document.fullscreenElement?'離開全螢幕':'全螢幕';this.scale()});
+    document.addEventListener('click',e=>{if(!e.target.closest('.deck-controls'))this.closeMenu();if(e.detail>0&&e.target.closest('.deck-controls button'))e.target.closest('button').blur()});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){this.closeMenu();if(this.editing){this.toggleEdit();e.preventDefault()}return}
+      if(this.isControl(e.target))return;
+      if(e.key.toLowerCase()==='e'&&!e.repeat){e.preventDefault();this.toggleEdit();return}
+      if(this.editing||e.repeat)return;
+      const forward=['ArrowRight','ArrowDown','PageDown'],back=['ArrowLeft','ArrowUp','PageUp'];
+      if(forward.includes(e.key)||back.includes(e.key)||e.code==='Space'||['Home','End'].includes(e.key)){
+        e.preventDefault();
+        if(e.key==='Home')this.show(0);else if(e.key==='End')this.show(this.slides.length-1);else if(back.includes(e.key)||(e.code==='Space'&&e.shiftKey))this.step(-1);else this.step(1);
+      }else if(e.key.toLowerCase()==='f'){e.preventDefault();this.toggleFullscreen()}
+    });
+    document.addEventListener('wheel',e=>{if(this.editing||e.target.closest('.deck-controls')||Math.abs(e.deltaY)<12)return;e.preventDefault();const now=Date.now();if(now-this.wheelAt>620)this.step(e.deltaY>0?1:-1);this.wheelAt=now},{passive:false});
+    this.stage.addEventListener('touchstart',e=>{if(this.editing||this.isControl(e.target)||e.touches.length!==1){this.touch=null;return}this.touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+    this.stage.addEventListener('touchend',e=>{if(!this.touch||this.editing)return;const p=e.changedTouches[0],dx=p.clientX-this.touch.x,dy=p.clientY-this.touch.y;this.touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))this.step(dx<0?1:-1);else if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx))this.step(dy<0?1:-1)},{passive:true});
+    this.edits.forEach(x=>{x.addEventListener('input',()=>this.storeEdits());x.addEventListener('paste',e=>{if(!this.editing)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))})});
+    const hot=document.querySelector('.edit-hotzone');let timer;const show=()=>{clearTimeout(timer);this.editToggle.classList.add('show')};const hide=()=>{timer=setTimeout(()=>{if(!this.editing)this.editToggle.classList.remove('show')},400)};
+    hot.addEventListener('mouseenter',show);hot.addEventListener('mouseleave',hide);this.editToggle.addEventListener('mouseenter',show);this.editToggle.addEventListener('mouseleave',hide)
+  }
+  restoreEdits(){try{const data=JSON.parse(localStorage.getItem(this.storageKey)||'{}');this.edits.forEach(x=>{if(typeof data[x.dataset.edit]==='string')x.textContent=data[x.dataset.edit]})}catch(e){}}
+  storeEdits(){try{localStorage.setItem(this.storageKey,JSON.stringify(Object.fromEntries(this.edits.map(x=>[x.dataset.edit,x.textContent]))))}catch(e){this.title.textContent='編輯模式：本機儲存不可用，請下載修改版。'}}
+  toggleEdit(){
+    this.editing=!this.editing;document.body.classList.toggle('editing',this.editing);this.edits.forEach(x=>{if(this.editing)x.setAttribute('contenteditable','plaintext-only');else x.removeAttribute('contenteditable')});
+    this.editToggle.classList.toggle('active',this.editing);this.title.hidden=!this.editing;document.getElementById('menuEdit').textContent=this.editing?'結束文字編輯':'編輯文字（E）';this.closeMenu();if(!this.editing){document.activeElement.blur();this.storeEdits()}
+  }
+  resetEdits(){if(!confirm('還原此檔案原始文字？尚未另存的修改將清除。'))return;this.edits.forEach(x=>x.textContent=this.original[x.dataset.edit]);try{localStorage.removeItem(this.storageKey)}catch(e){}this.closeMenu()}
+  saveHTML(){
+    const clone=document.documentElement.cloneNode(true);clone.querySelector('body').classList.remove('editing');
+    clone.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.slide').forEach(x=>{x.classList.remove('active','visible');x.removeAttribute('aria-hidden')});
+    clone.querySelector('.deck-stage').removeAttribute('style');
+    clone.querySelector('#moreMenu').hidden=true;clone.querySelector('#editStatus').hidden=true;clone.querySelector('#editToggle').classList.remove('show','active');
+    clone.querySelector('#slidePicker').innerHTML='';clone.querySelector('#menuEdit').textContent='編輯文字（E）';clone.querySelector('#more').setAttribute('aria-expanded','false');
+    // Exported presentation gets a fresh local storage namespace, preventing older locally saved text from overriding it.
+    const script=clone.querySelector('#presenterScript');script.textContent=script.textContent.replace(/frontend-slides:summer-study-plan-v2(?:-[a-z0-9]+)?/,this.storageKey+'-'+Date.now().toString(36));
+    const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='五週暑期輔導課程規劃提案_修改版.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);this.closeMenu()
+  }
+  async toggleFullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){alert('目前瀏覽器不支援此全螢幕操作，亦可使用 F11。')}}
+}
+new SlidePresentation();
+</script></body></html>

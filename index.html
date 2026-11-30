@@ -28,7 +28,9 @@ h1{font:800 clamp(48px,5vw,85px)/1.18 "Noto Serif TC","Noto Serif CJK TC",serif;
 .visual{position:relative;min-height:268px;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate}
 .deck.rose .visual{background:radial-gradient(circle at 68% 22%,#b38a9d,#654960 55%,#493a57)}
 .deck.green .visual{background:radial-gradient(circle at 68% 22%,#6aa28a,#255346 60%,#203b3b)}
-.deck:not(.rose):not(.green) .visual{background:linear-gradient(130deg,#74627c,#394c6b)}
+.deck.blue .visual{background:linear-gradient(150deg,#eef1ff 0 46%,#4361ee 46% 100%)}
+.deck.blue .bigletters{color:#17295c;text-shadow:0 10px 30px #3953c855;font-size:96px}.deck.blue .visual .series{color:#273766}.deck.blue .visual .symbol{color:#fff}.deck.blue .deck-body .cat,.deck.blue .open-line{color:#4361ee}
+.deck:not(.rose):not(.green):not(.blue) .visual{background:linear-gradient(130deg,#74627c,#394c6b)}
 .visual::before{content:"";position:absolute;z-index:-1;width:410px;height:410px;border:1px solid #ffffff3c;border-radius:50%;right:-130px;top:-150px}
 .bigletters{font:900 110px Georgia,serif;color:#fff3e8;text-shadow:0 15px 40px #24203433;letter-spacing:.01em}
 .deck.green .bigletters{font-size:104px}
@@ -47,7 +49,7 @@ h1{font:800 clamp(48px,5vw,85px)/1.18 "Noto Serif TC","Noto Serif CJK TC",serif;
 footer{max-width:1560px;margin:0 auto;padding:0 clamp(22px,5vw,82px) 38px;color:#9eaab6;font-size:13px;line-height:1.85}
 .empty{border:1px dashed #b7b1bb77;border-radius:17px;padding:28px}
 @media(max-width:910px){.decks{grid-template-columns:1fr}.visual{min-height:225px}.subhead{font-size:17px}main{padding-top:42px}.deck-body{min-height:0}}
-@media(max-width:540px){.visual{min-height:200px}.bigletters{font-size:75px}.deck.green .bigletters{font-size:72px}.deck-body{padding:22px}.deck-body h3{font-size:28px}.illustration.prince{height:125%}}
+@media(max-width:540px){.visual{min-height:200px}.bigletters{font-size:75px}.deck.green .bigletters{font-size:72px}.deck.blue .bigletters{font-size:72px}.deck-body{padding:22px}.deck-body h3{font-size:28px}.illustration.prince{height:125%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -61,7 +63,7 @@ footer{max-width:1560px;margin:0 auto;padding:0 clamp(22px,5vw,82px) 38px;color:
   <div id="decks" class="decks" aria-label="可選擇的投影片"></div>
 </main>
 <footer>所有簡報皆為獨立 HTML。新增簡報只需放入 decks 資料夾，再登記於 decks/catalog.js，原有簡報不會被覆蓋。</footer>
-<script src="./decks/catalog.js?v=1"></script>
+<script src="./decks/catalog.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -70,10 +72,10 @@ const decks=Array.isArray(window.PPT_DECKS)?window.PPT_DECKS:[];
 const text=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=value||"";return n};
 const makeDeck=function(d){
  if(!d||typeof d.path!=="string"||!/^\.\/decks\/[\w-]+\.html$/.test(d.path))return null;
- const a=document.createElement("a");a.href=d.path;a.className="deck "+(d.color==="rose"?"rose":d.color==="green"?"green":"");
+ const a=document.createElement("a");a.href=d.path;a.className="deck "+(d.color==="rose"?"rose":d.color==="green"?"green":d.color==="blue"?"blue":"");
  a.setAttribute("aria-label","開啟："+d.title);
  const art=text("div","visual","");
- art.append(text("span","series",d.eyebrow||"PRESENTATION"),text("span","bigletters",d.id==="set"?"SET":d.id==="dodo"?"AI":"PPT"),text("span","symbol",d.id==="set"?"✦":"✧"));
+ art.append(text("span","series",d.eyebrow||"PRESENTATION"),text("span","bigletters",d.id==="set"?"SET":d.id==="dodo"?"AI":d.id==="summer"?"5W":"PPT"),text("span","symbol",d.id==="set"?"✦":"✧"));
  if(d.id==="set"){
   const img=document.createElement("img");
   img.src="https://kaoelvmpvm.github.io/menstrual-equity-set-jh/assets/characters/prince.png";

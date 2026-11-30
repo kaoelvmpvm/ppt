@@ -19,5 +19,15 @@ window.PPT_DECKS = [
     color: "green",
     number: "02",
     desc: "保留原版16頁簡報與投影控制、講者備忘及延伸工具。"
+  },
+  {
+    id: "summer",
+    title: "五週暑期輔導課程規劃",
+    subtitle: "八升九｜半天制規劃與實施建議",
+    eyebrow: "校務行政 · 暑期輔導",
+    path: "./decks/summer-study-plan.html",
+    color: "blue",
+    number: "03",
+    desc: "五週125節：上午集中教學、下午自主複習、各科進度透明與成效檢視。"
   }
 ];
