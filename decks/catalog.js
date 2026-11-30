@@ -28,6 +28,6 @@ window.PPT_DECKS = [
     path: "./decks/summer-study-plan.html",
     color: "blue",
     number: "03",
-    desc: "四週又四天120節、最後一天到校模擬考、下午自主複習與學習支持。"
+    desc: "四週又四天120節、最後一天歷屆會考三科模擬考、下午自主複習與學習支持。"
   }
 ];

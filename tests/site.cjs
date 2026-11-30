@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=4"'),"首頁尚未載入簡報清單");
+assert.ok(menu.includes('src="./decks/catalog.js?v=5"'),"首頁尚未載入簡報清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -76,8 +76,8 @@ assert.ok(set.includes("id=\"rosterStatus\""),"保留不顯示名單內容的抽
 assert.ok(!setJs.includes("localStorage.setItem"),"學生名單不應寫入永久儲存");
 assert.ok(setCss.includes(".set-qr svg"),"QR顯示尺寸樣式缺漏");
 const summer=read("decks/summer-study-plan.html");
-assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,16,"暑輔規劃應有16頁");
-for(const title of ["法規依據：上午實施為原則","四週又四天與最後一天模擬考","依法實施：課程與留校自習的界線","半天制的教學設計","各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
+assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,17,"暑輔規劃應有17頁");
+for(const title of ["法規依據：上午實施為原則","四週又四天與最後一天模擬考","最後一天：歷屆會考題本模擬考","依法實施：課程與留校自習的界線","半天制的教學設計","各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
  assert.ok(summer.includes('data-title="'+title+'"'),"缺暑輔規劃頁："+title);
 const subjectTable=summer.match(/<table class="subject-table"[\s\S]*?<\/table>/)[0];
 const rows=[...subjectTable.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(v=>v[1].replace(/<[^>]+>/g,""))).filter(row=>row.length);
@@ -91,14 +91,30 @@ assert.deepEqual(rows.at(-1),["正式課程合計","25","100","20","120"]);
 assert.ok(summer.includes('href="../"'),"暑輔簡報應可返回選單");
 assert.ok(summer.includes("第 25 天安排到校模擬考"),"最後一天須安排到校模擬考");
 const summerSlides=[...summer.matchAll(/<section class="slide[\s"][\s\S]*?<\/section>/g)].map(m=>m[0]);
-assert.ok(summerSlides[11].includes("可研議開放九年級留（到）校自習。"));
-assert.ok(summerSlides[11].includes("暑假平日至15:20為止。") && summerSlides[11].includes("選填式參加"));
-assert.ok(!summerSlides[12].includes("下午五時"));
-assert.ok(summerSlides[15].includes("120節（法規上限）") && !summerSlides[15].includes("確認節數上限及配套措施"));
+const mockRows=[...summerSlides[6].matchAll(/<tr class="[^"]*">([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(v=>v[1].replace(/<[^>]+>/g,"")));
+assert.deepEqual(mockRows,[
+ ["07:45–07:50","考試說明","5 分鐘"],
+ ["07:50–09:00","國文","70 分鐘"],
+ ["09:00–09:10","休息","10 分鐘"],
+ ["09:10–10:30","數學","80 分鐘"],
+ ["10:30–10:45","休息","15 分鐘"],
+ ["10:45–11:45","英語閱讀","60 分鐘"],
+ ["11:45–12:00","收卷、班級事務","15 分鐘"]
+]);
+assert.equal(mockRows.reduce((a,r)=>a+parseInt(r[2]),0),255);
+assert.equal([1,3,5].reduce((a,i)=>a+parseInt(mockRows[i][2]),0),210);
+summerSlides.forEach((slide,i)=>{
+ const n=String(i+1).padStart(2,"0");
+ assert.ok(slide.includes("SUMMER STUDY / "+n) && slide.includes(n+" / 17</span></footer>"),"頁碼不一致");
+});
+assert.ok(summerSlides[12].includes("可研議開放九年級留（到）校自習。"));
+assert.ok(summerSlides[12].includes("暑假平日至15:20為止。") && summerSlides[12].includes("選填式參加"));
+assert.ok(!summerSlides[13].includes("下午五時"));
+assert.ok(summerSlides[16].includes("120節（法規上限）") && !summerSlides[16].includes("確認節數上限及配套措施"));
 assert.ok(!summer.includes("高勳頊") && !summer.includes("125 節") && !summer.includes("17:00"));
 assert.ok(summer.includes("C0050100")&&summer.includes("115 年 4 月 30 日修正"),"缺官方法規名稱版本連結");
 assert.ok(summer.includes("不強迫參加、不上課、不考試"),"留校自習規則缺漏");
 assert.ok(summer.includes("尚非已定案的服務"),"待評估的留校支持不可標成已定案");
 const summerScript=summer.match(/<script id="presenterScript">([\s\S]*?)<\/script>/)[1];
 new vm.Script(summerScript);
-console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 16 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
+console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 17 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
