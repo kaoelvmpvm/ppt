@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=5"'),"首頁尚未載入簡報清單");
+assert.ok(menu.includes('src="./decks/catalog.js?v=6"'),"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -117,4 +117,55 @@ assert.ok(summer.includes("不強迫參加、不上課、不考試"),"留校自�
 assert.ok(summer.includes("尚非已定案的服務"),"待評估的留校支持不可標成已定案");
 const summerScript=summer.match(/<script id="presenterScript">([\s\S]*?)<\/script>/)[1];
 new vm.Script(summerScript);
+/* 八節課增補：保留第三節 SET、健多多及暑期輔導，檢核八節總覽與七份新簡報 */
+const expectedCourse=[
+ ["overview","decks/course-overview.html",4],
+ ["lesson01","decks/lesson01-wangzi-intro.html",7],
+ ["lesson02","decks/lesson02-bias-resource.html",6],
+ ["set","decks/menstrual-equity-set.html",14],
+ ["lesson04","decks/lesson04-yes-start.html",6],
+ ["lesson05","decks/lesson05-life-cost-policy.html",6],
+ ["lesson06","decks/lesson06-do.html",6],
+ ["lesson07","decks/lesson07-yes-badge.html",6],
+ ["lesson08","decks/lesson08-yes-reflection.html",6]
+];
+assert.equal(entries.length,11,"應有9份課程簡報及2份其他簡報");
+assert.equal(entries.filter(x=>x.group==="course").length,9,"八節課與總覽應同一分類");
+assert.equal(entries.filter(x=>x.group==="other").length,2,"健多多及暑期輔導應保留");
+assert.ok(menu.includes('id="otherDecks"'),"首頁須將其他簡報獨立分區");
+assert.ok(menu.includes('八節課教學投影片'),"首頁須顯示八節課分類");
+const commonCss=read("decks/course-common.css");
+const commonJs=read("decks/course-common.js");
+new vm.Script(commonJs);
+assert.ok(commonCss.includes("width:1600px;height:900px"),"共用投影片須採16:9投影畫布");
+assert.ok(commonCss.includes("grid-template-columns:repeat(2,1fr)"),"角色需在2×2獨立格位排列");
+assert.ok(commonJs.includes("overviewBtn")&&commonJs.includes("notesBtn"),"簡報須有總覽及講者備忘");
+for(const [id,p,count] of expectedCourse){
+ const registered=entries.find(e=>e.id===id);
+ assert.ok(registered,"首頁缺第 "+id+" 份簡報");
+ assert.equal(registered.path,"./"+p,"簡報連結錯誤："+id);
+ const page=read(p);
+ assert.equal((page.match(/<section class="slide(?:\s|")/g)||[]).length,count,"投影片數量錯誤："+p);
+ if(id==="set")continue; // 已由上方 SET 專門測試涵蓋
+ assert.ok(page.includes('href="../"'),"缺返回簡報選單入口："+p);
+ assert.ok(page.includes("course-common.css")&&page.includes("course-common.js"),"缺共用操作程式："+p);
+ const noteStr=page.match(/<script type="application\/json" data-notes>([\s\S]*?)<\/script>/);
+ assert.ok(noteStr,"缺講者備忘資料："+p);
+ assert.equal(JSON.parse(noteStr[1]).length,count,"講者備忘與頁數不符："+p);
+ const ids2=[...page.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids2).size,ids2.length,"出現重複 HTML ID："+p);
+ for(const required of ["prev","next","fullscreen","moreBtn","moreMenu","overviewBtn","overviewClose","notesBtn","notesText","printBtn","counter","progress"]){
+   assert.ok(ids2.includes(required),"缺簡報操作元件："+p+" / "+required);
+ }
+ assert.ok(!page.includes("assets/prince.png"),"不得引用尚未上傳的新本地素材："+p);
+ for(const im of page.matchAll(/<img[^>]+src="([^"]+)"/g)){
+   assert.ok(im[1].startsWith("https://kaoelvmpvm.github.io/menstrual-equity-set-jh/assets/"),
+     "新簡報圖片須使用已存在的 SET 圖檔："+p+" / "+im[1]);
+ }
+}
+assert.ok(read("decks/lesson05-life-cost-policy.html").includes("Life-Cost-Calculator-ex/"),"第五節必須包含經彩人生網址");
+assert.ok(read("decks/lesson07-yes-badge.html").includes("yiqi-health-yes/"),"第七節必須包含既有YES徽章入口");
+assert.ok(read("decks/lesson06-do.html").includes("紙本"),"Do未上線時須有紙本備援");
+console.log("PASS: 11-entry catalog, eight lessons + overview, existing 3 decks preserved, per-deck notes, controls, image URLs and teaching links");
+
 console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 17 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
