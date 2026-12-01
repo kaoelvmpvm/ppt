@@ -1,0 +1,92 @@
+/* 一片衛生棉的校園旅行｜八節課網頁簡報共用樣式 */
+:root{--night:#252b3e;--night2:#33334b;--paper:#fff9f1;--text:#34334c;--mute:#6d6978;--rose:#ac6e82;--gold:#e8be83;--teal:#55857f;--line:#e1d2c9}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#172031;color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+button,a{font:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+#frame{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;overflow:hidden;background:var(--paper);isolation:isolate}
+.slide{display:none;position:absolute;inset:0;background:var(--paper);padding:65px 102px 79px;overflow:hidden;isolation:isolate}
+.slide.active{display:block;animation:rise .3s ease both}
+.slide.dark{background:var(--night);color:#fff8eb}
+.slide.rose{background:linear-gradient(125deg,#fff6ea,#f7e6e8)}
+.slide.sage{background:#edf2ec}
+.slide:before{content:"";position:absolute;top:-235px;right:-210px;width:590px;height:590px;border-radius:50%;border:80px solid #c5b19d20;z-index:-1}
+.slide.dark:before{border-color:#e1c9b60b}
+.kicker{color:#a8677b;font-size:19px;font-weight:850;letter-spacing:.13em;margin:0 0 18px}
+.dark .kicker{color:#edc698}
+.slide h1{font:800 65px/1.23 "Noto Serif TC","Noto Serif CJK TC",serif;letter-spacing:.01em;margin:0 0 27px}
+.slide h1 em{color:#aa637d;font-style:normal}
+.dark h1 em{color:#f1c58e}
+.lead{font-size:29px;line-height:1.76;color:#646779;margin:0}
+.dark .lead{color:#e9d9d3}
+.context{font-size:23px;color:#717083;line-height:1.75}
+.dark .context{color:#ded2d0}
+.cover-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;height:660px}
+.cover-grid h1{font-size:77px}
+.cover-sub{font-size:33px;line-height:1.68;font-weight:650;margin-bottom:33px;color:#e7d6d7}
+.cover-pics{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:15px;align-items:center;justify-items:center;height:590px}
+.cover-pics img{position:static;width:100%;max-width:225px;height:258px;object-fit:contain;filter:drop-shadow(0 15px 13px #0003)}
+.cover-feature{width:100%;height:465px;border-radius:22px;object-fit:cover;box-shadow:0 17px 36px #0003}
+.notice{padding:19px 26px;border-left:6px solid #c18287;background:#fffaf4;border-radius:0 12px 12px 0;color:#604d56;font-weight:800;font-size:24px;line-height:1.7;margin:28px 0 0}
+.dark .notice{color:#f2e0d4;background:#ffffff14}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:25px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fffdfa;border:1px solid var(--line);border-radius:21px;padding:26px 29px;min-width:0;box-shadow:0 12px 28px #544a5712}
+.card.tint{background:#eaf1ed}
+.card.pink{background:#f9e9ec}
+.card h2{font-size:32px;margin:0 0 17px;color:#69566d}
+.card h3{font-size:28px;margin:0 0 14px;color:#69566d}
+.card p,.card li{font-size:24px;line-height:1.71;color:#555968}
+.card ul,.card ol{margin:9px 0;padding-left:28px}
+.card .big-number{font:800 74px Georgia,serif;color:#af7590}
+.story-fig{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;margin-top:20px}
+.story-fig img{width:100%;height:390px;object-fit:cover;border-radius:18px;box-shadow:0 14px 29px #49445126}
+.story-fig .prompts{font-size:30px;line-height:1.68;color:#4c5064}
+.story-fig .prompts li{margin-bottom:14px}
+.matrix{width:100%;border-collapse:collapse;background:#fffdf9;color:#333a50;border-radius:15px;overflow:hidden;margin-top:17px}
+.matrix th,.matrix td{font-size:22px;line-height:1.54;text-align:left;vertical-align:top;border:1px solid #e2d7cf;padding:14px 19px}
+.matrix th{background:#eee9ec;color:#5a5068;font-weight:850}
+.matrix td:first-child{font-weight:750}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.step{min-height:365px;border:1px solid #e3d3cb;background:#fffdfa;border-radius:21px;padding:33px}
+.step .number{font:800 60px Georgia,serif;color:#a86c87}
+.step h2{font-size:33px;margin:22px 0 17px}
+.step p{font-size:25px;color:#5b5c70;line-height:1.65}
+.question{font:800 40px/1.65 "Noto Serif TC","Noto Serif CJK TC",serif;color:#4b5269;margin:20px 0}
+.dark .question{color:#f3e3cc}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:40px}
+.timeline .phase{background:#fffdf8;border-radius:18px;padding:22px;color:#42445a;min-height:230px}
+.timeline .phase b{font:800 62px Georgia;color:#b08093}
+.timeline .phase h3{font-size:28px;margin:15px 0 9px}
+.timeline .phase p{font-size:20px;line-height:1.6}
+.tool-link{display:inline-block;padding:16px 25px;margin:15px 12px 0 0;border-radius:12px;background:#765b7b;color:white;text-decoration:none;font-size:23px;font-weight:800}
+.tool-link.alt{background:#e4d1bc;color:#4f3d48}
+.callout-plain{padding:26px 34px;border-radius:21px;background:#fff7e8;color:#64526a;font-size:33px;font-weight:850;line-height:1.6;margin-top:30px}
+.chip{display:inline-block;background:#f1e4ec;color:#84617a;padding:7px 13px;border-radius:999px;font-size:18px;font-weight:800;margin:3px}
+.slide-footer{position:absolute;bottom:28px;left:102px;right:102px;display:flex;justify-content:space-between;align-items:center;color:#948b94;font-size:15px}
+.dark .slide-footer{color:#cdb6b8}
+.slide-footer strong{color:#a46c83;font-variant-numeric:tabular-nums}
+.dark .slide-footer strong{color:#e2c18c}
+#controls{position:fixed;z-index:20;bottom:14px;left:50%;transform:translateX(-50%);padding:8px 11px;display:flex;align-items:center;gap:8px;background:#0a1925f1;border:1px solid #d6c0a050;border-radius:12px;color:#fff}
+#controls button{border:0;border-radius:8px;background:#34495a;color:white;padding:9px 18px;font-size:14px}
+#controls button:hover{background:#51687f}
+#controls #fullscreen{background:#8b6575}
+#counter{font-size:14px;min-width:70px;text-align:center}
+.more{position:relative}
+#moreMenu{position:absolute;bottom:calc(100% + 12px);right:0;min-width:235px;background:#1c2b3a;padding:9px;border-radius:10px;display:grid;gap:4px;box-shadow:0 14px 28px #0007}
+#moreMenu a,#moreMenu button{font-size:14px;display:block;background:transparent;color:#fff;text-decoration:none;padding:10px;border:0;text-align:left;border-radius:6px;width:100%}
+#moreMenu a:hover,#moreMenu button:hover{background:#435468}
+#progress{position:fixed;bottom:0;left:0;height:4px;background:#dfabaf;transition:width .2s}
+#notes{position:fixed;z-index:30;right:20px;top:18px;width:min(500px,calc(100vw - 40px));background:#1b2a3cee;color:#fff7ef;border:1px solid #b99d9b;border-radius:14px;line-height:1.75;padding:22px}
+#notes h2{color:#edc898;margin:0 0 12px;font-size:18px}
+#notes p{white-space:pre-wrap;font-size:16px}
+dialog{border:1px solid #ddc7bd;background:#fff9f0;border-radius:20px;max-width:min(1000px,92vw);padding:28px 34px;color:#35354a;box-shadow:0 25px 65px #0008}
+dialog::backdrop{background:#101b2bbb}
+dialog h2{margin:0 0 20px}
+dialog button{border:none;background:#73557b;color:#fff;border-radius:10px;padding:11px 17px}
+#overviewList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:55vh;overflow:auto}
+#overviewList button{text-align:left;background:#eee4e0;color:#463a4d;font-size:15px}
+@keyframes rise{from{opacity:.55;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+@media print{html,body{height:auto;overflow:visible;background:white}#frame{position:static;width:1600px;height:auto;transform:none!important}.slide{position:relative;display:block!important;width:1600px;height:900px;page-break-after:always}#controls,#progress,#notes,dialog{display:none!important}}
