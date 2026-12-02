@@ -77,7 +77,7 @@ assert.ok(!setJs.includes("localStorage.setItem"),"學生名單不應寫入永�
 assert.ok(setCss.includes(".set-qr svg"),"QR顯示尺寸樣式缺漏");
 const summer=read("decks/summer-study-plan.html");
 assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,17,"暑輔規劃應有17頁");
-for(const title of ["法規依據：上午實施為原則","四週又四天與最後一天模擬考","最後一天：歷屆會考題本模擬考","依法實施：課程與留校自習的界線","半天制的教學設計","各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
+for(const title of ["法規依據：上午實施為原則","暑輔三大功能","最後一天：歷屆會考題本模擬考","依法實施：課程與留校自習的界線","半天制的教學設計","各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
  assert.ok(summer.includes('data-title="'+title+'"'),"缺暑輔規劃頁："+title);
 const subjectTable=summer.match(/<table class="subject-table"[\s\S]*?<\/table>/)[0];
 const rows=[...subjectTable.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(v=>v[1].replace(/<[^>]+>/g,""))).filter(row=>row.length);
@@ -86,11 +86,19 @@ assert.equal(rows.slice(0,8).reduce((a,r)=>a+Number(r[1]),0),20);
 for(const [col,total] of [[2,80],[3,16],[4,96]])
  assert.equal(rows.slice(0,8).reduce((a,r)=>a+Number(r[col]),0),total);
 assert.ok(rows.every(r=>Number(r[2])===4*Number(r[1]) && Number(r[4])===Number(r[2])+Number(r[3])));
-assert.deepEqual(rows.at(-2),["第一節彈性時段","5","20","4","24"]);
-assert.deepEqual(rows.at(-1),["正式課程合計","25","100","20","120"]);
+assert.deepEqual(rows.at(-2),["導師時間","5","20","4","24"]);
+assert.deepEqual(rows.at(-1),["課程日總節數","25","100","20","120"]);
 assert.ok(summer.includes('href="../"'),"暑輔簡報應可返回選單");
-assert.ok(summer.includes("第 25 天安排到校模擬考"),"最後一天須安排到校模擬考");
+
 const summerSlides=[...summer.matchAll(/<section class="slide[\s"][\s\S]*?<\/section>/g)].map(m=>m[0]);
+// 第6頁新增：三大功能、節數分工與最後一天檢核均須完整。
+assert.ok(summerSlides[4].includes("導師時間（20%）"),"第五頁比例標籤須與表格一致");
+assert.ok(!summerSlides[4].includes("第一節彈性時段"),"第五頁不得殘留舊名稱");
+const functionsSlide=summerSlides[5];
+assert.ok(functionsSlide.includes('data-title="暑輔三大功能"'),"第六頁須呈現三大功能");
+assert.deepEqual([...functionsSlide.matchAll(/<h3 data-edit="[^"]+">([^<]+)<\/h3>/g)].map(m=>m[1]),["正式課程","導師時間","學習檢核"],"第六頁三大功能標題及順序須完整");
+assert.deepEqual([...functionsSlide.matchAll(/<div class="audit-num">(\d+)<small>([^<]+)<\/small><\/div>/g)].map(m=>[Number(m[1]),m[2]]),[[96,"節"],[24,"節"],[1,"日"]],"第六頁節數及檢核天數須正確");
+assert.ok(functionsSlide.includes("第 25 天｜到校模擬考")&&functionsSlide.includes("歷屆會考國文、數學、英語閱讀完整題本"),"最後一天仍須安排三科到校模擬考");
 const mockRows=[...summerSlides[6].matchAll(/<tr class="[^"]*">([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(v=>v[1].replace(/<[^>]+>/g,"")));
 assert.deepEqual(mockRows,[
  ["07:45–07:50","考試說明","5 分鐘"],
