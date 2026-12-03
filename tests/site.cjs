@@ -76,9 +76,11 @@ assert.ok(set.includes("id=\"rosterStatus\""),"保留不顯示名單內容的抽
 assert.ok(!setJs.includes("localStorage.setItem"),"學生名單不應寫入永久儲存");
 assert.ok(setCss.includes(".set-qr svg"),"QR顯示尺寸樣式缺漏");
 const summer=read("decks/summer-study-plan.html");
-assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,16,"暑輔規劃應有16頁");
+assert.equal((summer.match(/<section class="slide(?:\s|")/g)||[]).length,12,"暑輔規劃應有12頁");
 assert.ok(!summer.includes('data-title="五週複習與模擬考安排"'),"已刪除原第11頁，不得重新出現");
-for(const title of ["法規依據：上午實施為原則","暑輔三大功能","最後一天：歷屆會考題本模擬考","依法實施：課程與留校自習的界線","半天制的教學設計","各科授課節數分配","進度透明：各科的規劃要具體","下午自主複習與學習支持","成效檢視：讓方案能持續改善","實施前的準備與共識"])
+for(const title of ["進度透明：各科的規劃要具體","成效檢視：讓方案能持續改善","實施前的準備與共識","預期效益與建議"])
+ assert.ok(!summer.includes('data-title="'+title+'"'),"已刪除的頁面不得重新出現："+title);
+for(const title of ["法規依據：上午實施為原則","暑輔三大功能","最後一天：歷屆會考題本模擬考","依法實施：課程與留校自習的界線","半天制的教學設計","各科授課節數分配","下午自主複習與學習支持"])
  assert.ok(summer.includes('data-title="'+title+'"'),"缺暑輔規劃頁："+title);
 const subjectTable=summer.match(/<table class="subject-table"[\s\S]*?<\/table>/)[0];
 const rows=[...subjectTable.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(v=>v[1].replace(/<[^>]+>/g,""))).filter(row=>row.length);
@@ -114,12 +116,12 @@ assert.equal(mockRows.reduce((a,r)=>a+parseInt(r[2]),0),255);
 assert.equal([1,3,5].reduce((a,i)=>a+parseInt(mockRows[i][2]),0),210);
 summerSlides.forEach((slide,i)=>{
  const n=String(i+1).padStart(2,"0");
- assert.ok(slide.includes("SUMMER STUDY / "+n) && slide.includes(n+" / 16</span></footer>"),"頁碼不一致");
+ assert.ok(slide.includes("SUMMER STUDY / "+n) && slide.includes(n+" / 12</span></footer>"),"頁碼不一致");
 });
-assert.ok(summerSlides[11].includes("可研議開放九年級留（到）校自習。"));
-assert.ok(summerSlides[11].includes("暑假平日至15:20為止。") && summerSlides[11].includes("選填式參加"));
-assert.ok(!summerSlides[12].includes("下午五時"));
-assert.ok(summerSlides[15].includes("120節（法規上限）") && !summerSlides[15].includes("確認節數上限及配套措施"));
+assert.ok(summerSlides[10].includes("可研議開放九年級留（到）校自習。"));
+assert.ok(summerSlides[10].includes("暑假平日至15:20為止。") && summerSlides[10].includes("選填式參加"));
+assert.ok(!summerSlides[11].includes("下午五時"));
+assert.ok(summerSlides[3].includes("正式課程節數（法規上限）") && summerSlides[3].includes('data-edit="t12">120</strong>'),"須保留120節法規上限的說明");
 assert.ok(!summer.includes("高勳頊") && !summer.includes("125 節") && !summer.includes("17:00"));
 assert.ok(summer.includes("C0050100")&&summer.includes("115 年 4 月 30 日修正"),"缺官方法規名稱版本連結");
 assert.ok(summer.includes("不強迫參加、不上課、不考試"),"留校自習規則缺漏");
@@ -177,4 +179,4 @@ assert.ok(read("decks/lesson07-yes-badge.html").includes("yiqi-health-yes/"),"�
 assert.ok(read("decks/lesson06-do.html").includes("紙本"),"Do未上線時須有紙本備援");
 console.log("PASS: 11-entry catalog, eight lessons + overview, existing 3 decks preserved, per-deck notes, controls, image URLs and teaching links");
 
-console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 16 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
+console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 12 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
