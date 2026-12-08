@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=8"'),"首頁尚未載入新版課程清單");
+assert.ok(menu.includes('src="./decks/catalog.js?v=9"'),"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -140,9 +140,9 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,13,"應有9份課程簡報及4份其他簡報");
+assert.equal(entries.length,14,"應有9份課程簡報及5份其他簡報");
 assert.equal(entries.filter(x=>x.group==="course").length,9,"八節課與總覽應同一分類");
-assert.equal(entries.filter(x=>x.group==="other").length,4,"健多多、暑期輔導及健康倡議研究室應保留");
+assert.equal(entries.filter(x=>x.group==="other").length,5,"既有其他簡報與我有夢應保留");
 assert.ok(menu.includes('id="otherDecks"'),"首頁須將其他簡報獨立分區");
 assert.ok(menu.includes('八節課教學投影片'),"首頁須顯示八節課分類");
 const commonCss=read("decks/course-common.css");
@@ -177,7 +177,7 @@ for(const [id,p,count] of expectedCourse){
 assert.ok(read("decks/lesson05-life-cost-policy.html").includes("Life-Cost-Calculator-ex/"),"第五節必須包含經彩人生網址");
 assert.ok(read("decks/lesson07-yes-badge.html").includes("yiqi-health-yes/"),"第七節必須包含既有YES徽章入口");
 assert.ok(read("decks/lesson06-do.html").includes("紙本"),"Do未上線時須有紙本備援");
-console.log("PASS: 13-entry catalog, eight lessons + overview, existing 3 decks preserved, per-deck notes, controls, image URLs and teaching links");
+console.log("PASS: 14-entry catalog, eight lessons + overview, existing 3 decks preserved, per-deck notes, controls, image URLs and teaching links");
 
 console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 12 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
 
@@ -197,3 +197,16 @@ new vm.Script(caf.match(/<script>([\s\S]*?)<\/script>/)[1]);
 for(const title of ["人員｜參與與分工","時間｜準備與進行","資源｜材料與設備","場地｜空間與安排","效果｜學習與改變","風險｜困難與後果"])assert.ok(caf.includes('data-title="'+title+'"'));
 assert.ok(caf.includes("選擇 816 班")&&!caf.includes("六頂帽子"));
 console.log("PASS: CAF deck, 21 slides, six factors, independent edits and class 816");
+
+const dream=read("decks/i-dreamed-a-dream.html");
+assert.ok(entries.some(x=>x.id==="dream"&&x.path==="./decks/i-dreamed-a-dream.html"));
+assert.equal((dream.match(/<section class="slide(?:\s|")/g)||[]).length,47);
+assert.equal(JSON.parse(dream.match(/<script type="application\/json" id="notesData">([\s\S]*?)<\/script>/)[1]).length,47);
+new vm.Script(dream.match(/<script>([\s\S]*?)<\/script>/)[1]);
+assert.equal((dream.match(/data-title="選擇 /g)||[]).length,4);
+assert.equal((dream.match(/class="dream-cell core /g)||[]).length,2);
+assert.equal((dream.match(/class="stamp"/g)||[]).length,8);
+assert.ok(!dream.includes("<video")&&!dream.includes('data-title="五異風險辨識"'));
+for(const t of ["我曾有夢","我仍然有夢","毒品的包裝變化","意圖販賣而持有","販賣毒品","施用毒品","持有毒品","引誘他人施用","轉讓毒品"])assert.ok(dream.includes('data-title="'+t+'"'));
+assert.ok(dream.includes('href="../"')&&dream.includes('id="overviewBtn"')&&dream.includes('id="fullscreen"'));
+console.log("PASS: I Dreamed a Dream, 47 slides, four choices, retained core dream, eight exchange stamps, notes, legal scenarios, navigation");
