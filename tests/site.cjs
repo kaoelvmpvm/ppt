@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=9"'),"首頁尚未載入新版課程清單");
+assert.ok(menu.includes('src="./decks/catalog.js?v=10"'),"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -20,7 +20,7 @@ for(const entry of entries){
  assert.match(entry.path,/^\.\/decks\/[\w-]+\.html$/);
  assert.ok(fs.existsSync(path.join(__dirname,"..",entry.path)),"簡報不存在："+entry.path);
 }
-assert.ok(entries.some(x=>x.id==="set"),"缺SET簡報");
+assert.ok(!entries.some(x=>x.id==="set"),"SET 已自首頁下架");
 assert.ok(entries.some(x=>x.id==="dodo"),"缺健多多簡報");
 assert.ok(entries.some(x=>x.id==="summer"),"缺暑期輔導簡報");
 
@@ -140,11 +140,10 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,14,"應有9份課程簡報及5份其他簡報");
-assert.equal(entries.filter(x=>x.group==="course").length,9,"八節課與總覽應同一分類");
-assert.equal(entries.filter(x=>x.group==="other").length,5,"既有其他簡報與我有夢應保留");
-assert.ok(menu.includes('id="otherDecks"'),"首頁須將其他簡報獨立分區");
-assert.ok(menu.includes('八節課教學投影片'),"首頁須顯示八節課分類");
+assert.equal(entries.length,6,"首頁保留五份既有簡報及營養飲水簡報");
+assert.equal(entries.filter(x=>x.group==="course").length,0,"八節課與總覽已自首頁移除");
+assert.equal(entries.filter(x=>x.group==="other").length,6);
+assert.ok(!menu.includes("《一片衛生棉的校園旅行》八節課"),"首頁不得顯示已下架分類");
 const commonCss=read("decks/course-common.css");
 const commonJs=read("decks/course-common.js");
 new vm.Script(commonJs);
@@ -153,8 +152,7 @@ assert.ok(commonCss.includes("grid-template-columns:repeat(2,1fr)"),"角色需�
 assert.ok(commonJs.includes("overviewBtn")&&commonJs.includes("notesBtn"),"簡報須有總覽及講者備忘");
 for(const [id,p,count] of expectedCourse){
  const registered=entries.find(e=>e.id===id);
- assert.ok(registered,"首頁缺第 "+id+" 份簡報");
- assert.equal(registered.path,"./"+p,"簡報連結錯誤："+id);
+ assert.ok(!registered,"已下架課程不得出現在首頁："+id);
  const page=read(p);
  assert.equal((page.match(/<section class="slide(?:\s|")/g)||[]).length,count,"投影片數量錯誤："+p);
  if(id==="set")continue; // 已由上方 SET 專門測試涵蓋
@@ -177,7 +175,7 @@ for(const [id,p,count] of expectedCourse){
 assert.ok(read("decks/lesson05-life-cost-policy.html").includes("Life-Cost-Calculator-ex/"),"第五節必須包含經彩人生網址");
 assert.ok(read("decks/lesson07-yes-badge.html").includes("yiqi-health-yes/"),"第七節必須包含既有YES徽章入口");
 assert.ok(read("decks/lesson06-do.html").includes("紙本"),"Do未上線時須有紙本備援");
-console.log("PASS: 14-entry catalog, eight lessons + overview, existing 3 decks preserved, per-deck notes, controls, image URLs and teaching links");
+console.log("PASS: 6-entry catalog, archived eight lessons + overview retained off-menu, preserved deck regression checks");
 
 console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 12 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
 
@@ -210,3 +208,12 @@ assert.ok(!dream.includes("<video")&&!dream.includes('data-title="五異風險�
 for(const t of ["我曾有夢","我仍然有夢","毒品的包裝變化","意圖販賣而持有","販賣毒品","施用毒品","持有毒品","引誘他人施用","轉讓毒品"])assert.ok(dream.includes('data-title="'+t+'"'));
 assert.ok(dream.includes('href="../"')&&dream.includes('id="overviewBtn"')&&dream.includes('id="fullscreen"'));
 console.log("PASS: I Dreamed a Dream, 47 slides, four choices, retained core dream, eight exchange stamps, notes, legal scenarios, navigation");
+
+const nutrition=read("decks/body-lab-nutrition.html");
+assert.ok(entries.some(e=>e.id==="nutrition"&&e.path==="./decks/body-lab-nutrition.html"));
+assert.equal((nutrition.match(/<section class="slide /g)||[]).length,14);
+assert.equal(JSON.parse(nutrition.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,14);
+new vm.Script(nutrition.match(/<script>([\s\S]*?)<\/script>/)[1]);
+for(const title of ["營養素是身體的材料與工具","六大類食物，分工合作","水不是可有可無","五杯飲料，差別在哪裡？","一杯茶，藏了多少糖？","代糖是什麼？"])assert.ok(nutrition.includes('data-title="'+title+'"'));
+for(const word of ["白開水","含糖茶","無糖茶","代糖飲料","原味乳品","sugarButton","@keyframes level","https://kaoelvmpvm.github.io/tdee-calculator/"])assert.ok(nutrition.includes(word));
+console.log("PASS: nutrition 14 slides, notes, animation, beverage comparison and BODY LAB link");
