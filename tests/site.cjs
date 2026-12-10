@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=10"'),"首頁尚未載入新版課程清單");
+assert.ok(menu.includes('src="./decks/catalog.js?v=11"'),"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -211,9 +211,12 @@ console.log("PASS: I Dreamed a Dream, 47 slides, four choices, retained core dre
 
 const nutrition=read("decks/body-lab-nutrition.html");
 assert.ok(entries.some(e=>e.id==="nutrition"&&e.path==="./decks/body-lab-nutrition.html"));
-assert.equal((nutrition.match(/<section class="slide /g)||[]).length,14);
-assert.equal(JSON.parse(nutrition.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,14);
+assert.equal((nutrition.match(/<section class="slide /g)||[]).length,15);
+assert.equal(JSON.parse(nutrition.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,15);
 new vm.Script(nutrition.match(/<script>([\s\S]*?)<\/script>/)[1]);
 for(const title of ["營養素是身體的材料與工具","六大類食物，分工合作","水不是可有可無","五杯飲料，差別在哪裡？","一杯茶，藏了多少糖？","代糖是什麼？"])assert.ok(nutrition.includes('data-title="'+title+'"'));
 for(const word of ["白開水","含糖茶","無糖茶","代糖飲料","原味乳品","sugarButton","@keyframes level","https://kaoelvmpvm.github.io/tdee-calculator/"])assert.ok(nutrition.includes(word));
-console.log("PASS: nutrition 14 slides, notes, animation, beverage comparison and BODY LAB link");
+console.log("PASS: nutrition 15 slides, notes, animation, beverage comparison and BODY LAB link");
+
+assert.match(nutrition,/<main id="frame"><section class="slide cover qr-start" data-title="掃碼進入身體變化實驗室">/);
+assert.ok(nutrition.includes('viewBox="0 0 41 41" role="img" aria-label="BODY LAB 身體變化實驗室 QR Code"'));

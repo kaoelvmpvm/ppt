@@ -6,7 +6,7 @@
 
 ## 現有簡報
 
-2026-12-10 更新：首頁已下架《一片衛生棉的校園旅行》八節課及總覽（原始 HTML、分享網址與歷史資料保留）。新增 [BODY LAB｜營養與飲水](https://kaoelvmpvm.github.io/ppt/decks/body-lab-nutrition.html)，14頁。下方舊八節課清單為歷史紀錄。
+2026-12-10 更新：首頁已下架《一片衛生棉的校園旅行》八節課及總覽（原始 HTML、分享網址與歷史資料保留）。新增 [BODY LAB｜營養與飲水](https://kaoelvmpvm.github.io/ppt/decks/body-lab-nutrition.html)，15頁。下方舊八節課清單為歷史紀錄。
 
 | 分類 | 簡報 | 網頁 |
 |---|---|---|
