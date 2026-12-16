@@ -221,13 +221,20 @@ console.log("PASS: nutrition 15 slides, notes, animation, beverage comparison an
 assert.match(nutrition,/<main id="frame"><section class="slide cover qr-start" data-title="掃碼進入身體變化實驗室">/);
 assert.ok(nutrition.includes('viewBox="0 0 41 41" role="img" aria-label="BODY LAB 身體變化實驗室 QR Code"'));
 
-// Drug prevention: independent deck, illustrated signs, five-step reveal and seven-item self-assessment.
+// Teacher-led drug prevention deck: standalone questions, no student controls in slides, sourced pictures, and independent self-assessment.
 const drug=read("decks/drug-prevention-action.html");
-assert.equal((drug.match(/<section class="slide /g)||[]).length,15);
-assert.equal(JSON.parse(drug.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,15);
+assert.equal((drug.match(/<section class="slide /g)||[]).length,25);
+assert.equal(JSON.parse(drug.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,25);
 new vm.Script(drug.match(/<script>([\s\S]*?)<\/script>/)[1]);
-for(const id of ["stageNum","stay","leave","scenarioReset","assessmentMount","studentMount","overviewBtn","fullscreen"])assert.ok(drug.includes('id="'+id+'"'));
+for(const id of ["studentMount","overviewBtn","fullscreen","notesBtn"])assert.ok(drug.includes('id="'+id+'"'));
+const teacher=drug.match(/<main id="frame">([\s\S]*?)<\/main>/)[1];
+assert.equal((teacher.match(/<button\b/g)||[]).length,0,"教師簡報不應含作答或情境選擇按鈕");
+assert.equal((teacher.match(/<svg\b/g)||[]).length,0,"危險訊號圖解使用實際圖片素材");
+assert.equal((teacher.match(/<img\b/g)||[]).length,3);
+const questionSlides=[...teacher.matchAll(/<section class="slide question"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>m[1]);
+assert.equal(questionSlides.length,6);
+assert.ok(questionSlides.every(s=>/^<div class="question-center"><h1>[^]*?<\/h1><\/div><footer class="foot">[^]*?<\/footer>$/.test(s)),"提問頁只呈現大字問題與固定頁尾");
+assert.equal((teacher.match(/class="slide scene-slide dark"/g)||[]).length,5);
 assert.ok(drug.includes("score>=19")&&drug.includes("score>=14")&&drug.includes("?assessment=1"));
-assert.ok(drug.includes("陌生人、聚會或某種外表本身不是吸毒證據"));
-if(entries.some(x=>x.id==="drugPrevention"))assert.ok(entries.some(x=>x.id==="drugPrevention"&&x.path==="./decks/drug-prevention-action.html"));
-console.log("PASS: drug prevention deck, 15 slides, notes, scenario, self-assessment and syntax");
+assert.ok(entries.some(x=>x.id==="drugPrevention"&&x.path==="./decks/drug-prevention-action.html"));
+console.log("PASS: teacher-led drug prevention, 25 slides, 6 question pages, 5 staged scenes, 3 sourced images, self-assessment and syntax");
