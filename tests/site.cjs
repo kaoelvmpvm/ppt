@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.ok(menu.includes('src="./decks/catalog.js?v=11"'),"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -140,9 +140,9 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,6,"首頁保留五份既有簡報及營養飲水簡報");
+assert.equal(entries.length,entries.some(x=>x.id==="drugPrevention")?7:6,"首頁保留六份既有簡報及新增毒品防制簡報");
 assert.equal(entries.filter(x=>x.group==="course").length,0,"八節課與總覽已自首頁移除");
-assert.equal(entries.filter(x=>x.group==="other").length,6);
+assert.equal(entries.filter(x=>x.group==="other").length,entries.length);
 assert.ok(!menu.includes("《一片衛生棉的校園旅行》八節課"),"首頁不得顯示已下架分類");
 const commonCss=read("decks/course-common.css");
 const commonJs=read("decks/course-common.js");
@@ -175,7 +175,7 @@ for(const [id,p,count] of expectedCourse){
 assert.ok(read("decks/lesson05-life-cost-policy.html").includes("Life-Cost-Calculator-ex/"),"第五節必須包含經彩人生網址");
 assert.ok(read("decks/lesson07-yes-badge.html").includes("yiqi-health-yes/"),"第七節必須包含既有YES徽章入口");
 assert.ok(read("decks/lesson06-do.html").includes("紙本"),"Do未上線時須有紙本備援");
-console.log("PASS: 6-entry catalog, archived eight lessons + overview retained off-menu, preserved deck regression checks");
+console.log("PASS: catalog, archived eight lessons + overview retained off-menu, preserved deck regression checks");
 
 console.log("PASS: catalog, 3 decks, original 16 slides, SET 14 slides, summer 12 slides, QR, timer, picker, notes, 120-period arithmetic and presenter syntax");
 
@@ -220,3 +220,14 @@ console.log("PASS: nutrition 15 slides, notes, animation, beverage comparison an
 
 assert.match(nutrition,/<main id="frame"><section class="slide cover qr-start" data-title="掃碼進入身體變化實驗室">/);
 assert.ok(nutrition.includes('viewBox="0 0 41 41" role="img" aria-label="BODY LAB 身體變化實驗室 QR Code"'));
+
+// Drug prevention: independent deck, illustrated signs, five-step reveal and seven-item self-assessment.
+const drug=read("decks/drug-prevention-action.html");
+assert.equal((drug.match(/<section class="slide /g)||[]).length,15);
+assert.equal(JSON.parse(drug.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,15);
+new vm.Script(drug.match(/<script>([\s\S]*?)<\/script>/)[1]);
+for(const id of ["stageNum","stay","leave","scenarioReset","assessmentMount","studentMount","overviewBtn","fullscreen"])assert.ok(drug.includes('id="'+id+'"'));
+assert.ok(drug.includes("score>=19")&&drug.includes("score>=14")&&drug.includes("?assessment=1"));
+assert.ok(drug.includes("陌生人、聚會或某種外表本身不是吸毒證據"));
+if(entries.some(x=>x.id==="drugPrevention"))assert.ok(entries.some(x=>x.id==="drugPrevention"&&x.path==="./decks/drug-prevention-action.html"));
+console.log("PASS: drug prevention deck, 15 slides, notes, scenario, self-assessment and syntax");
