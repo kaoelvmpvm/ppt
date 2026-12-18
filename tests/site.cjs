@@ -248,3 +248,5 @@ assert.equal((geometry.match(/<figure>/g)||[]).length,5);
 assert.ok(geometry.includes('2d ＜ 新增量 ＜ 4d')&&geometry.includes('a ＞ 49.95'));
 assert.ok(geometry.includes('href="../"')&&geometry.includes('id="allNotes"'));
 console.log("PASS: square-root geometry, 17 slides, 17 notes, 5 figures, proof and navigation");
+
+assert.ok(!geometry.includes("{eq("),"幾何簡報不得出現未展開的公式模板");
