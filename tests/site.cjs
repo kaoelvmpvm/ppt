@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -140,7 +140,7 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,entries.some(x=>x.id==="drugPrevention")?7:6,"首頁保留六份既有簡報及新增毒品防制簡報");
+assert.equal(entries.length,8,"首頁保留七份既有簡報及新增數學科展簡報");
 assert.equal(entries.filter(x=>x.group==="course").length,0,"八節課與總覽已自首頁移除");
 assert.equal(entries.filter(x=>x.group==="other").length,entries.length);
 assert.ok(!menu.includes("《一片衛生棉的校園旅行》八節課"),"首頁不得顯示已下架分類");
@@ -238,3 +238,13 @@ assert.equal((teacher.match(/class="slide scene-slide dark"/g)||[]).length,5);
 assert.ok(drug.includes("score>=19")&&drug.includes("score>=14")&&drug.includes("?assessment=1"));
 assert.ok(entries.some(x=>x.id==="drugPrevention"&&x.path==="./decks/drug-prevention-action.html"));
 console.log("PASS: teacher-led drug prevention, 25 slides, 6 question pages, 5 staged scenes, 3 sourced images, self-assessment and syntax");
+
+const geometry=read("decks/square-root-geometry.html");
+assert.ok(entries.some(e=>e.id==="squareRootGeometry"&&e.path==="./decks/square-root-geometry.html"));
+assert.equal((geometry.match(/<section class="slide /g)||[]).length,17);
+assert.equal(JSON.parse(geometry.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]).length,17);
+new vm.Script(geometry.match(/<script id="presenterScript">([\s\S]*?)<\/script>/)[1]);
+assert.equal((geometry.match(/<figure>/g)||[]).length,5);
+assert.ok(geometry.includes('2d ＜ 新增量 ＜ 4d')&&geometry.includes('a ＞ 49.95'));
+assert.ok(geometry.includes('href="../"')&&geometry.includes('id="allNotes"'));
+console.log("PASS: square-root geometry, 17 slides, 17 notes, 5 figures, proof and navigation");
