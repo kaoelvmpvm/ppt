@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -140,7 +140,7 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,8,"首頁保留七份既有簡報及新增數學科展簡報");
+assert.equal(entries.length,9,"首頁保留八份既有簡報及新增生活技能總覽簡報");
 assert.equal(entries.filter(x=>x.group==="course").length,0,"八節課與總覽已自首頁移除");
 assert.equal(entries.filter(x=>x.group==="other").length,entries.length);
 assert.ok(!menu.includes("《一片衛生棉的校園旅行》八節課"),"首頁不得顯示已下架分類");
@@ -250,3 +250,19 @@ assert.ok(geometry.includes('href="../"')&&geometry.includes('id="allNotes"'));
 console.log("PASS: square-root geometry, 17 slides, 17 notes, 5 figures, proof and navigation");
 
 assert.ok(!geometry.includes("{eq("),"幾何簡報不得出現未展開的公式模板");
+
+/* 十四項生活技能：課程選單、28頁、三類14項技能、45分鐘備忘及操演工具。 */
+const life=read("decks/life-skills-overview.html");
+assert.ok(entries.some(e=>e.id==="lifeSkillsOverview"&&e.path==="./decks/life-skills-overview.html"));
+assert.equal((life.match(/<section class="slide(?:\s|")/g)||[]).length,28);
+const lifeNotes=JSON.parse(life.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+assert.equal(lifeNotes.length,28);
+for(const name of ["自我覺察","情緒調適","抗壓能力","自我管理與監控","自我肯定","同理心","人際溝通","協商技能","有效拒絕","批判性思考","解決問題","做決定","目標設定","倡議宣導"])
+ assert.equal(life.split('data-title="'+name+'"').length,2,"技能頁應完整且不重複："+name);
+const lifeIds=[...life.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(lifeIds).size,lifeIds.length);
+for(const id of ["prev","next","fullscreen","moreBtn","noteBtn","timerStart","timerReset","timerDisplay","editBtn","exportBtn"])assert.ok(lifeIds.includes(id));
+assert.ok(life.includes('href="../"')&&life.includes("width: 1920px")&&life.includes("height: 1080px"));
+assert.ok(life.includes("45 分鐘")&&life.includes("08:00")&&life.includes("尚無信心"));
+new vm.Script(life.match(/<script>([\s\S]*?)<\/script>/)[1]);
+console.log("PASS: life skills overview, all 14 skills, 28 slides, notes, timer, navigation and JavaScript");
