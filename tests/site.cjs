@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -251,18 +251,21 @@ console.log("PASS: square-root geometry, 17 slides, 17 notes, 5 figures, proof a
 
 assert.ok(!geometry.includes("{eq("),"幾何簡報不得出現未展開的公式模板");
 
-/* 十四項生活技能：課程選單、28頁、三類14項技能、45分鐘備忘及操演工具。 */
+/* 十四項生活技能：課程選單、24頁、三類14項技能、45分鐘備忘及個人評量。 */
 const life=read("decks/life-skills-overview.html");
 assert.ok(entries.some(e=>e.id==="lifeSkillsOverview"&&e.path==="./decks/life-skills-overview.html"));
-assert.equal((life.match(/<section class="slide(?:\s|")/g)||[]).length,28);
+assert.equal((life.match(/<section class="slide(?:\s|")/g)||[]).length,24);
 const lifeNotes=JSON.parse(life.match(/<script id="notesData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-assert.equal(lifeNotes.length,28);
+assert.equal(lifeNotes.length,24);
 for(const name of ["自我覺察","情緒調適","抗壓能力","自我管理與監控","自我肯定","同理心","人際溝通","協商技能","有效拒絕","批判性思考","解決問題","做決定","目標設定","倡議宣導"])
  assert.equal(life.split('data-title="'+name+'"').length,2,"技能頁應完整且不重複："+name);
 const lifeIds=[...life.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(lifeIds).size,lifeIds.length);
-for(const id of ["prev","next","fullscreen","moreBtn","noteBtn","timerStart","timerReset","timerDisplay","editBtn","exportBtn"])assert.ok(lifeIds.includes(id));
+for(const id of ["prev","next","fullscreen","moreBtn","noteBtn","editBtn","exportBtn"])assert.ok(lifeIds.includes(id));
 assert.ok(life.includes('href="../"')&&life.includes("width: 1920px")&&life.includes("height: 1080px"));
-assert.ok(life.includes("45 分鐘")&&life.includes("08:00")&&life.includes("尚無信心"));
+assert.ok(life.includes("45 分鐘")&&life.includes("尚無信心"));
+assert.ok(!life.includes('data-title="分組挑戰：把技能用進生活"')&&!life.includes('id="timerStart"'));
+assert.ok(life.includes('data-title="下一次，你會怎麼做？"')&&life.includes('data-title="我的生活技能行動信心"'));
+assert.deepEqual([...life.matchAll(/<footer class="footer">.*?<b>(\d{2}) \/ 24<\/b><\/footer>/g)].map(m=>Number(m[1])),Array.from({length:24},(_,i)=>i+1));
 new vm.Script(life.match(/<script>([\s\S]*?)<\/script>/)[1]);
-console.log("PASS: life skills overview, all 14 skills, 28 slides, notes, timer, navigation and JavaScript");
+console.log("PASS: life skills overview, all 14 skills, 24 slides, notes, navigation and JavaScript");
