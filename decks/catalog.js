@@ -1,6 +1,6 @@
 /* 開啟不同教材只需要新增一筆；相同課程採 group=course 排在一起。 */
 window.PPT_DECKS = [
-  {"id":"dodoCentralWorkshop","group":"other","glyph":"HPS","title":"健多多｜中央推動方向、生成式 AI 支持與使用說明書","subtitle":"八大原則 × 五大支持目標 × 實作區與精進區","eyebrow":"健康促進 · 教師研習","path":"./decks/health-dodo-central-workshop.html","color":"green","desc":"44頁：中央推動主軸、八大原則、五大面向，以及健多多實作區與精進區的完整操作示範。"},
+  {"id":"dodoCentralWorkshop","group":"other","glyph":"HPS","title":"健多多｜中央推動方向、生成式 AI 支持與使用說明書","subtitle":"八大原則 × 五大支持目標 × 實作區與精進區","eyebrow":"健康促進 · 教師研習","path":"./decks/health-dodo-central-workshop.html","color":"green","desc":"45頁：角色測驗與共同目標、中央推動主軸、八大原則、五大面向，以及健多多實作區與精進區示範。"},
   {id:"lifeSkillsOverview",group:"other",glyph:"14",title:"生活技能工具箱｜十四項生活技能",subtitle:"從生活問題到健康行動｜45分鐘",eyebrow:"國中健康教育 · 生活技能",path:"./decks/life-skills-overview.html",color:"green",desc:"24頁師生共學：三大分類、十四項技能與生活案例、出口任務及自我效能評價。"},
   {id:"nutrition",group:"other",glyph:"BODY LAB",title:"BODY LAB｜營養與飲水",subtitle:"從營養素、六大類食物到飲料選擇",eyebrow:"九年級健康教育 · 健康生活",path:"./decks/body-lab-nutrition.html",color:"green",desc:"15頁動畫圖解、飲料比較、糖量計算與健康生活規劃挑戰。"},
   {id:"dodo",group:"other",glyph:"AI",title:"健促 AI 健多多",subtitle:"一把鏟子，挖出健康的可能",eyebrow:"健康促進 · 教師研習",path:"./decks/health-dodo.html",color:"green",desc:"完整保留原有16頁簡報與講者工具。"},
