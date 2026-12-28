@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -273,12 +273,13 @@ console.log("PASS: life skills overview, all 14 skills, 24 slides, notes, naviga
 /* 健多多中央推動研習：八大原則逐頁說明、五向度角色整合、講者提示 */
 const workshop=read("decks/health-dodo-central-workshop.html");
 assert.ok(entries.some(e=>e.id==="dodoCentralWorkshop"&&e.path==="./decks/health-dodo-central-workshop.html"));
-assert.equal((workshop.match(/<section class="slide /g)||[]).length,21);
-assert.equal((workshop.match(/<template class="speaker-notes">/g)||[]).length,21);
+assert.equal((workshop.match(/<section class="slide /g)||[]).length,44);
+assert.equal((workshop.match(/<template class="speaker-notes">/g)||[]).length,44);
 for(let i=1;i<=8;i++){
  assert.ok(workshop.includes('id="principle-'+i+'"')&&workshop.includes('data-go="principle-'+i+'"'));
 }
 for(const key of ["A","B","C","D","E"]){
+ assert.ok(workshop.includes('id="ai-'+key+'"')&&workshop.includes('id="solve-'+key+'"'));
  const page=workshop.split('id="dimension-'+key+'"')[1].split('</section>')[0];
  assert.ok(workshop.includes('data-go="dimension-'+key+'"'));
  const members=[...page.matchAll(/data-role="([A-E]{2})"/g)].map(m=>m[1]);
@@ -287,8 +288,10 @@ for(const key of ["A","B","C","D","E"]){
  assert.equal((page.match(/class="support-row"/g)||[]).length,3);
 }
 assert.ok(!workshop.includes('id="role-AB"'));
+for (const slideId of ["manual-cover","p1-1","p1-2","p1-3","p1-4","p1-5","p2-1a","p2-1b","p2-2","p2-3","s3-input","s3-a","s3-b","manual-close"]) assert.ok(workshop.includes('id="'+slideId+'"'));
+assert.ok(workshop.includes("data:image/webp;base64,"));
 for(const name of ["博學貓頭鷹","百變狐狸","築壩海狸","獨行企鵝","偵察獵鷹","囤寶松鼠","領航灰狼","勤勞工蜂","織夢蜘蛛","負重駱駝","自在翠鳥","光譜變色龍","堅毅大象","專業知識","校情洞察","策略創造","行政效能","組織協作","聚焦結果","秉持公平原則","在地智慧導向","診斷在地需求","共同設計方法","反應能力","跨系統應用","永續性"])
  assert.ok(workshop.includes(name));
 new vm.Script(workshop.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.ok(workshop.includes('href="../index.html"'));
-console.log("PASS: Health Dodo central workshop: 21 slides, 8 principle cases, 5 dimension pages, 13 animals, speaker notes");
+console.log("PASS: Health Dodo central workshop: 44 slides, 8 principle cases, 5 dimension pages, 13 animals, speaker notes");
