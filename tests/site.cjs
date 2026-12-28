@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18|19)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18|19|20)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -273,8 +273,8 @@ console.log("PASS: life skills overview, all 14 skills, 24 slides, notes, naviga
 /* 健多多中央推動研習：八大原則逐頁說明、五向度角色整合、講者提示 */
 const workshop=read("decks/health-dodo-central-workshop.html");
 assert.ok(entries.some(e=>e.id==="dodoCentralWorkshop"&&e.path==="./decks/health-dodo-central-workshop.html"));
-assert.equal((workshop.match(/<section class="slide /g)||[]).length,45);
-assert.equal((workshop.match(/<template class="speaker-notes">/g)||[]).length,45);
+assert.equal((workshop.match(/<section class="slide /g)||[]).length,47);
+assert.equal((workshop.match(/<template class="speaker-notes">/g)||[]).length,47);
 for(let i=1;i<=8;i++){
  assert.ok(workshop.includes('id="principle-'+i+'"')&&workshop.includes('data-go="principle-'+i+'"'));
 }
@@ -292,14 +292,22 @@ for (const slideId of ["manual-cover","p1-1","p1-2","p1-3","p1-4","p1-5","p2-1a"
 assert.ok(workshop.includes("data:image/webp;base64,"));
 const workshopIds=[...workshop.matchAll(/<section class="slide[^"]*" id="([^"]+)"/g)].map(m=>m[1]);
 assert.deepEqual(workshopIds.slice(0,3),["cover","opening-kingfisher","direction"]);
-assert.equal(new Set(workshopIds).size,45);
+assert.equal(new Set(workshopIds).size,47);
 const coverPage=workshop.split('id="cover"')[1].split('</section>')[0];
 assert.ok(coverPage.includes('href="https://kaoelvmpvm.github.io/hps-animal-personality/"')&&coverPage.includes('data:image/png;base64,'));
+assert.equal(workshopIds[14],"principle-evidence");
+assert.equal(workshopIds[27],"plugin-download");
+assert.equal(workshopIds[28],"manual-cover");
+const evidencePage=workshop.split('id="principle-evidence"')[1].split('</section>')[0];
+assert.ok(evidencePage.includes("健康素養")&&evidencePage.includes("10.1016/j.puhe.2025.106031")&&evidencePage.includes("10.1186/s12889-017-4147-5"));
+const pluginPage=workshop.split('id="plugin-download"')[1].split('</section>')[0];
+assert.ok(pluginPage.includes('href="https://drive.google.com/file/d/1k7ilw_rdBmUba9M9aVFqYyfYT49A1zUS/view?usp=drivesdk"')&&pluginPage.includes('data:image/png;base64,')&&pluginPage.includes("Add ZIP file"));
+assert.ok(workshop.split('id="close"')[1].split('</section>')[0].includes('data-go="plugin-download"'));
 const aspirationPage=workshop.split('id="opening-kingfisher"')[1].split('</section>')[0];
 assert.ok(aspirationPage.includes('從容不迫的')&&aspirationPage.includes('自在翠鳥')&&aspirationPage.includes('kingfisher.png'));
-assert.equal((workshop.match(/<footer><span>板橋國中 高勳頊老師<\/span><span>\d+ ／ 45<\/span><\/footer>/g)||[]).length,45);
+assert.equal((workshop.match(/<footer><span>板橋國中 高勳頊老師<\/span><span>\d+ ／ 47<\/span><\/footer>/g)||[]).length,47);
 for(const name of ["博學貓頭鷹","百變狐狸","築壩海狸","獨行企鵝","偵察獵鷹","囤寶松鼠","領航灰狼","勤勞工蜂","織夢蜘蛛","負重駱駝","自在翠鳥","光譜變色龍","堅毅大象","專業知識","校情洞察","策略創造","行政效能","組織協作","聚焦結果","秉持公平原則","在地智慧導向","診斷在地需求","共同設計方法","反應能力","跨系統應用","永續性"])
  assert.ok(workshop.includes(name));
 new vm.Script(workshop.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.ok(workshop.includes('href="../index.html"'));
-console.log("PASS: Health Dodo central workshop: 45 slides, opening QR + kingfisher, 8 principle cases, 5 dimension pages, 13 animals, speaker notes");
+console.log("PASS: Health Dodo central workshop: 47 slides, opening QR + kingfisher, evidence + plugin download, 8 principle cases, 5 dimension pages, 13 animals, speaker notes");
