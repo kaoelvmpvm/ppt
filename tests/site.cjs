@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -140,7 +140,7 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,9,"首頁保留八份既有簡報及新增生活技能總覽簡報");
+assert.equal(entries.length,10,"首頁保留九份既有簡報並新增健多多中央推動研習");
 assert.equal(entries.filter(x=>x.group==="course").length,0,"八節課與總覽已自首頁移除");
 assert.equal(entries.filter(x=>x.group==="other").length,entries.length);
 assert.ok(!menu.includes("《一片衛生棉的校園旅行》八節課"),"首頁不得顯示已下架分類");
@@ -269,3 +269,20 @@ assert.ok(life.includes('data-title="下一次，你會怎麼做？"')&&life.inc
 assert.deepEqual([...life.matchAll(/<footer class="footer">.*?<b>(\d{2}) \/ 24<\/b><\/footer>/g)].map(m=>Number(m[1])),Array.from({length:24},(_,i)=>i+1));
 new vm.Script(life.match(/<script>([\s\S]*?)<\/script>/)[1]);
 console.log("PASS: life skills overview, all 14 skills, 24 slides, notes, navigation and JavaScript");
+
+/* 健多多中央推動研習：獨立簡報、五向度、十三角色、逐頁講者提示與圖鑑入口 */
+const workshop=read("decks/health-dodo-central-workshop.html");
+assert.ok(entries.some(e=>e.id==="dodoCentralWorkshop"&&e.path==="./decks/health-dodo-central-workshop.html"));
+assert.equal((workshop.match(/<section class="slide /g)||[]).length,22);
+assert.equal((workshop.match(/<template class="speaker-notes">/g)||[]).length,22);
+for(const key of ["AB","AC","AD","AE","BC","BD","BE","CD","CE","DE","LOW","MIX","HIGH"]){
+ assert.ok(workshop.includes('id="role-'+key+'"')&&workshop.includes('data-go="role-'+key+'"'));
+}
+assert.equal((workshop.match(/class="role-layout"/g)||[]).length,13);
+for(const dimension of ["專業知識","校情洞察","策略創造","行政效能","組織協作"])
+ assert.ok(workshop.includes(dimension));
+for(const principle of ["聚焦結果","秉持公平原則","在地智慧導向","診斷在地需求","共同設計方法","反應能力","跨系統應用","永續性"])
+ assert.ok(workshop.includes(principle));
+new vm.Script(workshop.match(/<script>([\s\S]*?)<\/script>/)[1]);
+assert.ok(workshop.includes('href="../index.html"'));
+console.log("PASS: Health Dodo central workshop, 22 slides, 13 role destinations, notes, five dimensions, eight principles and controller syntax");
