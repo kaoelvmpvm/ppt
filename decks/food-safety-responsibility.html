@@ -398,12 +398,13 @@ class SlidePresentation{
 function closeMenu(){$("menu").hidden=true;$("more").setAttribute("aria-expanded","false")}
 $("more").onclick=()=>{$("menu").hidden=!$("menu").hidden;$("more").setAttribute("aria-expanded",String(!$("menu").hidden))};
 document.addEventListener("pointerdown",e=>{if(!$("menu").hidden&&!e.target.closest("#menu,#more"))closeMenu()});
-const edits=[...document.querySelectorAll("[data-edit]")],orig=edits.map(e=>e.innerHTML),storageKey="ppt.food-safety-responsibility.edits.v2";let editing=false;
-function loadEdits(){try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");edits.forEach((e,i)=>{if(typeof saved[i]==="string")e.textContent=saved[i]})}catch(e){}}
+const edits=[...document.querySelectorAll("[data-edit]")],orig=edits.map(e=>e.innerHTML),storageKey="ppt.food-safety-responsibility.edits.v3";let editing=false;
+// Migrate surviving text edits from v2 without shifting their positions after deleting five prompts.
+function loadEdits(){try{let stored=localStorage.getItem(storageKey);if(stored===null){const previous=JSON.parse(localStorage.getItem("ppt.food-safety-responsibility.edits.v2")||"{}"),migrated={},removed=new Set([53,55,65,83,102]);let j=0;for(let i=0;i<103;i++){if(removed.has(i))continue;if(typeof previous[i]==="string")migrated[j]=previous[i];j++}stored=JSON.stringify(migrated);localStorage.setItem(storageKey,stored)}const saved=JSON.parse(stored||"{}");edits.forEach((e,i)=>{if(typeof saved[i]==="string")e.textContent=saved[i]})}catch(e){}}
 function saveEdits(){try{const x={};edits.forEach((e,i)=>{if(e.innerHTML!==orig[i])x[i]=e.innerText});localStorage.setItem(storageKey,JSON.stringify(x))}catch(e){}}
 function toggleEdit(){editing=!editing;edits.forEach(e=>e.contentEditable=String(editing));$("edit").textContent=editing?"結束編輯（E）":"編輯投影片文字（E）";if(!editing)saveEdits();closeMenu()}
 edits.forEach(e=>e.addEventListener("blur",saveEdits));loadEdits();
-$("edit").onclick=toggleEdit;$("resetEdits").onclick=()=>{if(confirm("還原本機修改的投影片文字？")){try{localStorage.removeItem(storageKey)}catch(e){}edits.forEach((e,i)=>e.innerHTML=orig[i]);closeMenu()}};
+$("edit").onclick=toggleEdit;$("resetEdits").onclick=()=>{if(confirm("還原本機修改的投影片文字？")){try{localStorage.setItem(storageKey,"{}")}catch(e){}edits.forEach((e,i)=>e.innerHTML=orig[i]);closeMenu()}};
 $("export").onclick=()=>{saveEdits();const copy=document.documentElement.cloneNode(true);copy.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));copy.querySelector("#menu").hidden=true;["initialRows","afterRows","roleTabs","challengeList","picker"].forEach(id=>copy.querySelector("#"+id).replaceChildren());copy.querySelectorAll(".slide").forEach((s,i)=>{s.classList.toggle("active",i===0);s.classList.toggle("visible",i===0);s.setAttribute("aria-hidden",String(i!==0))});const blob=new Blob(["<!doctype html>\n"+copy.outerHTML],{type:"text/html;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="food-safety-responsibility.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);closeMenu()};
 const deck=new SlidePresentation();
 </script></body></html>
