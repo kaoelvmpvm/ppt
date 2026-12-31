@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18|19|20)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18|19|20|21)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -140,7 +140,7 @@ const expectedCourse=[
  ["lesson07","decks/lesson07-yes-badge.html",6],
  ["lesson08","decks/lesson08-yes-reflection.html",6]
 ];
-assert.equal(entries.length,10,"首頁保留九份既有簡報並新增健多多中央推動研習");
+assert.equal(entries.length,11,"首頁保留十份既有簡報並新增食安責任課程");
 assert.equal(entries.filter(x=>x.group==="course").length,0,"八節課與總覽已自首頁移除");
 assert.equal(entries.filter(x=>x.group==="other").length,entries.length);
 assert.ok(!menu.includes("《一片衛生棉的校園旅行》八節課"),"首頁不得顯示已下架分類");
@@ -311,3 +311,15 @@ for(const name of ["博學貓頭鷹","百變狐狸","築壩海狸","獨行企鵝
 new vm.Script(workshop.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.ok(workshop.includes('href="../index.html"'));
 console.log("PASS: Health Dodo central workshop: 47 slides, opening QR + kingfisher, evidence + plugin download, 8 principle cases, 5 dimension pages, 13 animals, speaker notes");
+
+/* 食安責任與健康行動意願：課程目錄、14頁、互動與課末檢核。 */
+const foodSafety=read("decks/food-safety-responsibility.html");
+assert.ok(entries.some(e=>e.id==="foodSafetyResponsibility"&&e.path==="./decks/food-safety-responsibility.html"));
+assert.equal((foodSafety.match(/<section class="slide /g)||[]).length,14);
+assert.equal((foodSafety.match(/ data-note="/g)||[]).length,14);
+for(const title of ["第一次責任分配","第二次責任分配","現實挑戰卡","事件的後續結果","我願意"])assert.ok(foodSafety.includes('data-title="'+title+'"'));
+for(const id of ["initialRows","afterRows","roleTabs","revealChallenge","fullscreen","teacherNote"])assert.ok(foodSafety.includes('id="'+id+'"'));
+assert.ok(foodSafety.includes('data:image/webp;base64,')&&foodSafety.includes('非事件現場照片'));
+assert.ok(foodSafety.includes('關注自己的飲食安全')&&foodSafety.includes('關注他人的飲食安全'));
+new vm.Script(foodSafety.match(/<script>([\s\S]*?)<\/script>/)[1]);
+console.log("PASS: food-safety responsibility deck, 14 slides, notes, interaction and willingness reflection");
