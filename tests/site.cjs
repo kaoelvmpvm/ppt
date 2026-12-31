@@ -11,7 +11,7 @@ const setJs=read("decks/set.js");
 const setCss=read("decks/set.css");
 
 assert.ok(menu.includes("<h1>選擇投影片</h1>"),"首頁選擇投影片文字不存在");
-assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18|19|20|21)"/,"首頁尚未載入新版課程清單");
+assert.match(menu,/src="\.\/decks\/catalog\.js\?v=(11|12|13|14|15|16|17|18|19|20|21|22)"/,"首頁尚未載入新版課程清單");
 const context={window:{}};vm.runInNewContext(catalog,context);
 const entries=context.window.PPT_DECKS;
 assert.ok(entries.length>=3,"首頁應保留SET、健多多及暑輔規劃三份簡報");
@@ -312,14 +312,18 @@ new vm.Script(workshop.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.ok(workshop.includes('href="../index.html"'));
 console.log("PASS: Health Dodo central workshop: 47 slides, opening QR + kingfisher, evidence + plugin download, 8 principle cases, 5 dimension pages, 13 animals, speaker notes");
 
-/* 食安責任與健康行動意願：課程目錄、14頁、互動與課末檢核。 */
+/* 食安責任與健康行動意願：課程目錄、20頁、課末四題與3×3回饋矩陣。 */
 const foodSafety=read("decks/food-safety-responsibility.html");
-assert.ok(entries.some(e=>e.id==="foodSafetyResponsibility"&&e.path==="./decks/food-safety-responsibility.html"));
-assert.equal((foodSafety.match(/<section class="slide /g)||[]).length,14);
-assert.equal((foodSafety.match(/ data-note="/g)||[]).length,14);
-for(const title of ["第一次責任分配","第二次責任分配","現實挑戰卡","事件的後續結果","我願意"])assert.ok(foodSafety.includes('data-title="'+title+'"'));
+assert.ok(entries.some(e=>e.id==="foodSafetyResponsibility"&&e.path==="./decks/food-safety-responsibility.html"&&e.desc.includes("20頁")));
+assert.equal((foodSafety.match(/<section class="slide /g)||[]).length,20);
+assert.equal((foodSafety.match(/ data-note="/g)||[]).length,20);
+for(const title of ["第一次責任分配","第二次責任分配","現實挑戰卡","事件的後續結果","我願意","A｜關注自己","B｜關注自己","C｜關注他人","D｜關注他人","計算我的兩個等第","我的食安守護角色"])assert.ok(foodSafety.includes('data-title="'+title+'"'));
 for(const id of ["initialRows","afterRows","roleTabs","revealChallenge","fullscreen","teacherNote"])assert.ok(foodSafety.includes('id="'+id+'"'));
 assert.ok(foodSafety.includes('data:image/webp;base64,')&&foodSafety.includes('非事件現場照片'));
-assert.ok(foodSafety.includes('關注自己的飲食安全')&&foodSafety.includes('關注他人的飲食安全'));
+const roleMatrix=[...foodSafety.matchAll(/data-self="([012])" data-other="([012])"><h3 data-edit>([^<]+)<\/h3><p data-edit>([^<]+)<\/p>/g)];
+assert.equal(roleMatrix.length,9);
+assert.equal(new Set(roleMatrix.map(m=>m[1]+m[2])).size,9,"每種自我與他人等第組合對應唯一角色");
+assert.equal(new Set(roleMatrix.map(m=>m[3])).size,9,"九個角色名稱互異");
+assert.ok(roleMatrix.every(m=>m[4].length>=5),"每個角色皆有正向回饋");
 new vm.Script(foodSafety.match(/<script>([\s\S]*?)<\/script>/)[1]);
-console.log("PASS: food-safety responsibility deck, 14 slides, notes, interaction and willingness reflection");
+console.log("PASS: food-safety responsibility deck, 20 slides, 4 willingness items, 9 distinct roles and feedback");
