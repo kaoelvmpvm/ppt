@@ -1,6 +1,6 @@
 /* 開啟不同教材只需要新增一筆；相同課程採 group=course 排在一起。 */
 window.PPT_DECKS = [
-  {"id":"foodSafetyResponsibility","group":"other","glyph":"食安","title":"食安，是誰的責任？","subtitle":"從營養午餐事件到健康行動意願｜45分鐘","eyebrow":"八年級健康教育 · 食品安全","path":"./decks/food-safety-responsibility.html","color":"blue","desc":"14頁教師主講簡報：真實校園食安新聞、前後責任分配、食品中毒五要、角色挑戰卡及「我願意」課末情意檢核。"},
+  {"id":"foodSafetyResponsibility","group":"other","glyph":"食安","title":"食安，是誰的責任？","subtitle":"從營養午餐事件到健康行動意願｜45分鐘","eyebrow":"八年級健康教育 · 食品安全","path":"./decks/food-safety-responsibility.html","color":"blue","desc":"20頁教師主講簡報：校園食安新聞、責任分配、食品中毒五要、角色挑戰卡，以及四項「我願意」與九種守護角色回饋。"},
   {"id":"dodoCentralWorkshop","group":"other","glyph":"HPS","title":"健多多｜中央推動方向、生成式 AI 支持與使用說明書","subtitle":"八大原則 × 五大支持目標 × 實作區與精進區","eyebrow":"健康促進 · 教師研習","path":"./decks/health-dodo-central-workshop.html","color":"green","desc":"47頁：角色測驗、中央推動主軸、八大原則與健康素養證據、五大面向、插件下載安裝，以及健多多實作區與精進區示範。"},
   {id:"lifeSkillsOverview",group:"other",glyph:"14",title:"生活技能工具箱｜十四項生活技能",subtitle:"從生活問題到健康行動｜45分鐘",eyebrow:"國中健康教育 · 生活技能",path:"./decks/life-skills-overview.html",color:"green",desc:"24頁師生共學：三大分類、十四項技能與生活案例、出口任務及自我效能評價。"},
   {id:"nutrition",group:"other",glyph:"BODY LAB",title:"BODY LAB｜營養與飲水",subtitle:"從營養素、六大類食物到飲料選擇",eyebrow:"九年級健康教育 · 健康生活",path:"./decks/body-lab-nutrition.html",color:"green",desc:"15頁動畫圖解、飲料比較、糖量計算與健康生活規劃挑戰。"},
